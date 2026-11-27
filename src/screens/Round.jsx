@@ -1,11 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Board from '../components/Board.jsx';
 import Scoreboard from '../components/Scoreboard.jsx';
 import StrikeOverlay from '../components/StrikeOverlay.jsx';
+import { ControllerView } from './Controller.jsx';
 import { currentQuestion, MAX_STRIKES, multiplierFor, statusText } from '../game/reducer.js';
 import { isMuted, setMuted } from '../lib/sound.js';
 
 const MULT_LABEL = { 1: '', 2: 'Double points', 3: 'Triple points' };
+const HOST_VIEW_KEY = 'top-answers.host-screen';
 
 // Full screen is supported on PC, Mac and Android, but not on iPhone.
 const canFullscreen = typeof document !== 'undefined' && !!document.fullscreenEnabled;
@@ -19,8 +21,18 @@ export default function Round({ game, dispatch, canUndo, onQuit, onRemote, remot
   const q = currentQuestion(game);
   const [tools, setTools] = useState(false);
   const [muted, setMutedState] = useState(isMuted());
+  // Host screen: swaps the audience board for a private view with every answer and all controls,
+  // so the host can run the game from this device alone. Remembered for this tab across reloads.
+  const [hostView, setHostView] = useState(() => sessionStorage.getItem(HOST_VIEW_KEY) === '1');
+  const toggleHostView = () => setHostView((v) => {
+    sessionStorage.setItem(HOST_VIEW_KEY, v ? '0' : '1');
+    return !v;
+  });
   const mult = multiplierFor(game);
   const isLast = roundIdx === game.questions.length - 1;
+
+  const toggleHostViewRef = useRef(toggleHostView);
+  toggleHostViewRef.current = toggleHostView;
 
   useEffect(() => {
     const onKey = (e) => {
@@ -31,6 +43,7 @@ export default function Round({ game, dispatch, canUndo, onQuit, onRemote, remot
       else if (k === 'p') dispatch({ type: 'BUZZ', team: 1 });
       else if (k === 'x') dispatch({ type: 'MISS' });
       else if (/^[1-8]$/.test(k)) dispatch({ type: 'REVEAL', index: Number(k) - 1 });
+      else if (k === 'h' && !e.ctrlKey && !e.metaKey && !e.altKey) toggleHostViewRef.current();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -42,6 +55,22 @@ export default function Round({ game, dispatch, canUndo, onQuit, onRemote, remot
 
   const strikeCount = round.lastMiss === 'play' ? round.strikes : 1;
   const [A, B] = config.teams;
+
+  if (hostView) {
+    return (
+      <ControllerView
+        game={game}
+        send={dispatch}
+        title="Host screen"
+        connected
+        headerAction={(
+          <button className="btn btn-primary" onClick={toggleHostView} title="Back to the audience board (H)">
+            Show audience board <kbd>H</kbd>
+          </button>
+        )}
+      />
+    );
+  }
 
   return (
     <main className={`screen round phase-${round.phase}`}>
@@ -113,6 +142,9 @@ export default function Round({ game, dispatch, canUndo, onQuit, onRemote, remot
           )}
         </div>
         <div className="host-utils">
+          <button className="btn btn-ghost" onClick={toggleHostView} title="Switch to the host screen with all the answers (H)">
+            Host screen <kbd>H</kbd>
+          </button>
           <button className="btn btn-ghost" disabled={!canUndo} onClick={() => dispatch({ type: 'UNDO' })} title="Ctrl+Z">Undo</button>
           <button className={`btn btn-ghost ${remotes ? 'on' : ''}`} onClick={onRemote}>
             {remotes ? `Phone remote (${remotes})` : 'Phone remote'}

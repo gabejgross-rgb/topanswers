@@ -64,11 +64,12 @@ export function JoinRemote() {
   );
 }
 
-function ControllerView({ game, send, title, connected, statusLine, waitingText }) {
+/** Shared host UI: used by the phone remote, the answer key window, and the board's host screen. */
+export function ControllerView({ game, send, title, connected, statusLine, waitingText, headerAction }) {
   const header = (
     <header className="ctl-header">
       <h1>{title}</h1>
-      <span className={`ctl-dot ${connected ? 'on' : ''}`} title={connected ? 'Connected' : 'Not connected'} />
+      {headerAction || <span className={`ctl-dot ${connected ? 'on' : ''}`} title={connected ? 'Connected' : 'Not connected'} />}
     </header>
   );
   const banner = statusLine && <p className="ctl-banner">{statusLine}</p>;

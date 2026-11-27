@@ -63,6 +63,10 @@ so it works on Netlify and locally. Notes:
 - **Multipliers** per round are set on the setup screen.
 - **Lightning Round:** two players, five questions, a clock. The host types each answer. Matches are guessed automatically and can be corrected before revealing. Player 2 gets a buzz on a duplicate answer.
 - `Ctrl+Z` / **Undo** reverses host mistakes during a round. **Fix scores** shows ±5 buttons.
+- **Host screen** (button in the bottom bar, or `H`): switches the whole screen from the audience board to a
+  private host view with every answer (and accepted alternates) and all the controls. Tap an answer when a
+  player says it. **Show audience board** (or `H` again) switches back, with your actions already applied.
+  Handy when you're hosting from one laptop or phone and turn it toward the players to show the board.
 - **Phone remote** puts the answers and all host controls on your phone (see below).
 
 ## Question sets
