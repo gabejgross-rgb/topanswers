@@ -1,0 +1,83 @@
+# Top Answers
+
+A host-run survey game for two teams on one screen (laptop or TV). Built with React + Vite.
+
+## Run it locally
+
+```powershell
+.\start.ps1
+```
+
+Opens http://localhost:5173. (Or `npm install` then `npm run dev` if Node is on your PATH.)
+
+### On a phone, tablet or Mac (same Wi-Fi)
+
+The server also listens on your local network. Vite prints a **Network** address when it starts,
+for example `http://192.168.4.27:5173`. Open that on any device on the same Wi-Fi. The first time,
+Windows may ask whether to let Node.js through the firewall: allow it on **private** networks.
+
+On iPhone/iPad (Safari): Share → **Add to Home Screen**. On Android (Chrome): menu → **Add to Home screen**.
+It then opens full-screen like an app.
+
+### Hosting on Netlify
+
+The repo includes `netlify.toml`. In Netlify: **Add new site → Import an existing project → GitHub**,
+pick this repo, and keep the detected settings (build command `npm run build`, publish directory `dist`).
+Every push to `main` then redeploys automatically.
+
+`npm run build` creates a static `dist/` folder, so any other static host works too. Paths are relative,
+so a sub-folder works as well.
+
+## Phone remote
+
+Run the game from your phone while the board is on a TV or laptop:
+
+1. During a game, click **Phone remote** on the board. It shows a QR code and a 4-letter room code.
+2. Scan the QR code with the phone, or open the site on the phone, tap **Use as phone remote** and enter the code.
+3. The phone shows the hidden answers (with accepted alternates), scores and strikes. Tap buzz-ins, answers,
+   strikes, play/pass, next round and undo there; the board updates instantly.
+
+How it works: the phone connects **directly** to the board over WebRTC using [PeerJS](https://peerjs.com).
+PeerJS's free public server is used only to introduce the two devices. No account, keys or server of our own,
+so it works on Netlify and locally. Notes:
+
+- Both devices need internet access to pair. Same Wi-Fi is most reliable; some strict networks
+  (corporate/hotel Wi-Fi, some mobile carriers) block direct connections.
+- Anyone with the room code can control the board. Codes are random; reload the board tab for a new one.
+- If the phone sleeps or the board reloads, the phone reconnects by itself (a board reload starts a fresh game).
+- During the Lightning Round the phone shows all five answer lists; the host still types answers on the board.
+- **Answer key window on this device** (in the same panel) opens the answers in a second window on the
+  board's own computer. That's handy with a laptop and a TV as two screens.
+
+### Device notes
+
+- Layout adapts to phones (one ranked column, host buttons pinned to the bottom), phones held sideways, laptops and TVs.
+- On touch screens, tap the team button when someone buzzes and tap tiles to reveal. Keyboard shortcuts still work on PC and Mac (`Cmd+Z` undoes on Mac).
+- **Full screen** button: PC, Mac and Android (iPhone Safari doesn't support it; use Add to Home Screen instead).
+- Question sets are stored per device and browser. Use Export/Import JSON to move them between devices.
+
+## Playing
+
+- **Face-off:** `Q` = left team buzzes, `P` = right team buzzes. The host clicks a tile (or presses `1`–`8`) for a correct answer, or `X` if it's not on the board. The #1 answer wins control outright; otherwise the other team gets a chance to beat it.
+- **Play or pass**, then the team in control keeps guessing. `X` = strike. Three strikes and the other team gets one guess to steal the bank.
+- **Multipliers** per round are set on the setup screen.
+- **Lightning Round:** two players, five questions, a clock. The host types each answer. Matches are guessed automatically and can be corrected before revealing. Player 2 gets a buzz on a duplicate answer.
+- `Ctrl+Z` / **Undo** reverses host mistakes during a round. **Fix scores** shows ±5 buttons.
+- **Phone remote** puts the answers and all host controls on your phone (see below).
+
+## Question sets
+
+**Question sets** on the home screen: copy the built-in Starter Pack or start a new set. Up to 8 answers per question, sorted by points automatically. Sets are saved in the browser (localStorage). Use **Export JSON** / **Import JSON** to back them up or move them between computers.
+
+JSON format:
+
+```json
+{
+  "name": "Family night",
+  "questions": [
+    { "prompt": "Name something Grandma always says.",
+      "answers": [ { "text": "Put a sweater on", "points": 45, "alts": ["sweater"] },
+                   { "text": "Eat more", "points": 20 } ] }
+  ]
+}
+```

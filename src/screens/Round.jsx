@@ -1,0 +1,132 @@
+import { useEffect, useState } from 'react';
+import Board from '../components/Board.jsx';
+import Scoreboard from '../components/Scoreboard.jsx';
+import StrikeOverlay from '../components/StrikeOverlay.jsx';
+import { currentQuestion, MAX_STRIKES, multiplierFor, statusText } from '../game/reducer.js';
+import { isMuted, setMuted } from '../lib/sound.js';
+
+const MULT_LABEL = { 1: '', 2: 'Double points', 3: 'Triple points' };
+
+// Full screen is supported on PC, Mac and Android, but not on iPhone.
+const canFullscreen = typeof document !== 'undefined' && !!document.fullscreenEnabled;
+const toggleFullscreen = () => {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen().catch(() => {});
+};
+
+export default function Round({ game, dispatch, canUndo, onQuit, onRemote, remotes }) {
+  const { round, config, scores, roundIdx } = game;
+  const q = currentQuestion(game);
+  const [tools, setTools] = useState(false);
+  const [muted, setMutedState] = useState(isMuted());
+  const mult = multiplierFor(game);
+  const isLast = roundIdx === game.questions.length - 1;
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.target?.closest?.('input, textarea, select')) return;
+      const k = e.key.toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && k === 'z') { e.preventDefault(); dispatch({ type: 'UNDO' }); return; }
+      if (k === 'q') dispatch({ type: 'BUZZ', team: 0 });
+      else if (k === 'p') dispatch({ type: 'BUZZ', team: 1 });
+      else if (k === 'x') dispatch({ type: 'MISS' });
+      else if (/^[1-8]$/.test(k)) dispatch({ type: 'REVEAL', index: Number(k) - 1 });
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [dispatch]);
+
+  const activeTeam = round.phase === 'faceoff' ? round.turn
+    : round.phase === 'steal' ? 1 - round.control
+      : round.phase === 'done' ? round.awardedTo : round.control;
+
+  const strikeCount = round.lastMiss === 'play' ? round.strikes : 1;
+  const [A, B] = config.teams;
+
+  return (
+    <main className={`screen round phase-${round.phase}`}>
+      <Scoreboard
+        teams={config.teams}
+        scores={scores}
+        active={activeTeam}
+        onAdjust={tools ? (team, delta) => dispatch({ type: 'ADJUST_SCORE', team, delta }) : null}
+        center={(
+          <>
+            <div className="round-label">Round {roundIdx + 1} of {game.questions.length}</div>
+            {mult > 1 && <div className="mult-badge">{MULT_LABEL[mult] || `×${mult}`}</div>}
+            <div className="bank"><small>Bank</small>{round.bank}</div>
+          </>
+        )}
+      />
+
+      <h2 className="question">{q.prompt}</h2>
+
+      <Board answers={q.answers} revealed={round.revealed} onReveal={(index) => dispatch({ type: 'REVEAL', index })} />
+
+      <div className="status-row">
+        <div className="strikes" aria-label={`${round.strikes} strikes`}>
+          {Array.from({ length: MAX_STRIKES }, (_, i) => (
+            <span key={i} className={`strike-pip ${i < round.strikes ? 'on' : ''}`}>✕</span>
+          ))}
+        </div>
+        <p className="status">{statusText(game)}</p>
+      </div>
+
+      <div className="host-bar">
+        <div className="host-actions">
+          {round.phase === 'faceoff' && round.buzzed === null && (
+            <>
+              <button className="btn team-btn team-0" onClick={() => dispatch({ type: 'BUZZ', team: 0 })}>{A} buzzed <kbd>Q</kbd></button>
+              <button className="btn team-btn team-1" onClick={() => dispatch({ type: 'BUZZ', team: 1 })}>{B} buzzed <kbd>P</kbd></button>
+            </>
+          )}
+          {round.phase === 'faceoff' && round.buzzed !== null && (
+            <button className="btn btn-danger" onClick={() => dispatch({ type: 'MISS' })}>Not on the board <kbd>X</kbd></button>
+          )}
+          {round.phase === 'decide' && (
+            <>
+              <button className="btn btn-primary" onClick={() => dispatch({ type: 'PLAY_OR_PASS', play: true })}>{config.teams[round.control]} plays</button>
+              <button className="btn" onClick={() => dispatch({ type: 'PLAY_OR_PASS', play: false })}>Pass to {config.teams[1 - round.control]}</button>
+            </>
+          )}
+          {round.phase === 'play' && (
+            <button className="btn btn-danger" onClick={() => dispatch({ type: 'MISS' })}>Strike <kbd>X</kbd></button>
+          )}
+          {round.phase === 'steal' && (
+            <button className="btn btn-danger" onClick={() => dispatch({ type: 'MISS' })}>Steal failed <kbd>X</kbd></button>
+          )}
+          {round.phase === 'done' && (
+            <>
+              {round.revealed.some((r) => !r) && (
+                <button className="btn" onClick={() => dispatch({ type: 'REVEAL_ALL' })}>Reveal the rest</button>
+              )}
+              <button className="btn btn-primary" onClick={() => dispatch({ type: 'NEXT_ROUND' })}>
+                {!isLast ? 'Next round →' : config.lightning ? 'Lightning Round →' : 'Final scores →'}
+              </button>
+            </>
+          )}
+          {['faceoff', 'play', 'steal'].includes(round.phase) && round.turn !== null && (
+            <span className="host-hint">
+              <span className="keys-only">Click a tile or press 1–8 for a correct answer</span>
+              <span className="touch-only">Tap a tile for a correct answer</span>
+            </span>
+          )}
+        </div>
+        <div className="host-utils">
+          <button className="btn btn-ghost" disabled={!canUndo} onClick={() => dispatch({ type: 'UNDO' })} title="Ctrl+Z">Undo</button>
+          <button className={`btn btn-ghost ${remotes ? 'on' : ''}`} onClick={onRemote}>
+            {remotes ? `Phone remote (${remotes})` : 'Phone remote'}
+          </button>
+          {canFullscreen && (
+            <button className="btn btn-ghost" onClick={toggleFullscreen}>Full screen</button>
+          )}
+          <button className="btn btn-ghost" onClick={() => { setMuted(!muted); setMutedState(!muted); }}>{muted ? 'Sound off' : 'Sound on'}</button>
+          <button className={`btn btn-ghost ${tools ? 'on' : ''}`} onClick={() => setTools(!tools)}>Fix scores</button>
+          <button className="btn btn-ghost" onClick={() => { if (window.confirm('Quit this game?')) onQuit(); }}>Quit</button>
+        </div>
+      </div>
+
+      <StrikeOverlay fx={game.fx} count={strikeCount} />
+    </main>
+  );
+}
