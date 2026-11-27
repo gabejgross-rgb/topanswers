@@ -88,6 +88,10 @@ Built in: the 30-question Starter Pack plus 8 themed packs of 15 (Food & Drink, 
 School, Kids & Family, Holidays & Parties, Travel & Outdoors, Movies, Music & Games, Sports & Nature): 150
 original questions in all. In setup, **Everything (all sets mixed)** draws from every set, including your own.
 
+**No repeats:** each device remembers which questions it has played (including swapped-in ones). New games
+pick unplayed questions first, so nothing repeats until every question in the chosen set has come up; then
+that set starts over. Setup shows how many are still unplayed and has a **Reset** button.
+
 **Question sets** on the home screen: copy any built-in set or start a new set. Up to 8 answers per question, sorted by points automatically. Sets are saved in the browser (localStorage). Use **Export JSON** / **Import JSON** to back them up or move them between computers.
 
 ### Generate with AI

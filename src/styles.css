@@ -559,3 +559,6 @@ a.btn { text-decoration: none; display: inline-block; text-align: center; }
 .ctl-owner { font-size: 0.75rem; font-weight: 800; padding: 1px 8px; border-radius: 999px; margin-left: 6px; }
 .ctl-owner.team-0 { background: var(--team-0); color: var(--ink); }
 .ctl-owner.team-1 { background: var(--team-1); color: var(--ink); }
+.played-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: -6px 0 12px; }
+.played-row .hint { margin: 0; font-size: 0.85rem; }
+.played-row .btn { font-size: 0.8rem; padding: 0.3em 0.8em; flex-shrink: 0; }

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import { gameReducer, initialGame, withUndo } from './game/reducer.js';
 import { allSets, loadCustomSets, saveCustomSets } from './lib/storage.js';
 import { play } from './lib/sound.js';
+import { markPlayed } from './lib/history.js';
 import { useBoardRemote, useHostKeyBroadcast } from './lib/remote.js';
 import RemotePanel from './components/RemotePanel.jsx';
 import Home from './screens/Home.jsx';
@@ -31,6 +32,11 @@ export default function App() {
     if (id > lastFx.current) play(game.fx.type);
     lastFx.current = id;
   }, [game.fx]);
+
+  // Every question that goes into a game (including swapped-in ones) counts as played on this device.
+  useEffect(() => {
+    if (game.questions.length) markPlayed([...game.questions, ...game.lightningQuestions]);
+  }, [game.questions, game.lightningQuestions]);
 
   useHostKeyBroadcast(game, dispatch);
   const remote = useBoardRemote(game, dispatch);

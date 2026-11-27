@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { cleanQuestion, shuffle } from '../lib/storage.js';
+import { clearPlayed, loadPlayed, questionKey } from '../lib/history.js';
 
 const LIGHTNING_COUNT = 5;
 
@@ -21,6 +22,13 @@ export default function Setup({ sets, initialConfig, dispatch, onBack }) {
   const needed = config.rounds + (config.lightning ? LIGHTNING_COUNT : 0);
   const playable = set.questions.map(cleanQuestion).filter((q) => q.prompt && q.answers.length > 0);
   const enough = playable.length >= needed;
+  const [played, setPlayed] = useState(loadPlayed);
+  const unplayedCount = playable.filter((q) => !played.has(questionKey(q))).length;
+  const resetPlayed = () => {
+    if (!window.confirm(`Mark all ${playable.length} questions in “${set.name}” as unplayed?`)) return;
+    clearPlayed(playable);
+    setPlayed(loadPlayed());
+  };
 
   const setRounds = (rounds) => update({ rounds, multipliers: defaultMultipliers(rounds) });
   const setMultiplier = (i, value) => {
@@ -35,7 +43,12 @@ export default function Setup({ sets, initialConfig, dispatch, onBack }) {
   };
 
   const start = () => {
-    const picked = shuffle(playable);
+    // Unplayed questions first. If there aren't enough, use them all, top up with played ones,
+    // and start a fresh cycle for this set (the questions picked now get marked played again).
+    const fresh = playable.filter((q) => !played.has(questionKey(q)));
+    const seen = playable.filter((q) => played.has(questionKey(q)));
+    if (fresh.length < needed) clearPlayed(playable);
+    const picked = [...shuffle(fresh), ...shuffle(seen)];
     const teams = config.teams.map((t, i) => t.trim() || `Team ${i + 1}`);
     dispatch({
       type: 'START_GAME',
@@ -74,6 +87,17 @@ export default function Setup({ sets, initialConfig, dispatch, onBack }) {
               ))}
             </select>
           </label>
+          <div className="played-row">
+            <span className="hint">
+              {unplayedCount === playable.length
+                ? `All ${playable.length} questions are new on this device.`
+                : `${unplayedCount} of ${playable.length} not played yet on this device.`}
+              {unplayedCount < needed && unplayedCount < playable.length && ' This game finishes the set, then it starts over.'}
+            </span>
+            {unplayedCount < playable.length && (
+              <button type="button" className="btn btn-ghost" onClick={resetPlayed}>Reset</button>
+            )}
+          </div>
           <label className="field">
             <span>Main rounds</span>
             <select value={config.rounds} onChange={(e) => setRounds(Number(e.target.value))}>
