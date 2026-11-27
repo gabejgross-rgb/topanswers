@@ -1,4 +1,5 @@
 import { STARTER_SET } from '../data/starterQuestions.js';
+import { MORE_SETS } from '../data/moreSets.js';
 
 const KEY = 'top-answers.sets.v1';
 
@@ -15,8 +16,24 @@ export function saveCustomSets(sets) {
   localStorage.setItem(KEY, JSON.stringify(sets));
 }
 
+export const BUILT_IN_SETS = [STARTER_SET, ...MORE_SETS];
+export const MIX_ALL_ID = 'mix-all';
+
+/** Every set (built-in first), plus an "Everything" set that mixes them all, without repeated prompts. */
 export function allSets(customSets) {
-  return [STARTER_SET, ...customSets];
+  const sets = [...BUILT_IN_SETS, ...customSets];
+  const seen = new Set();
+  const mixed = [];
+  for (const s of sets) {
+    for (const q of s.questions) {
+      const key = q.prompt.trim().toLowerCase().replace(/[^a-z0-9]+/g, ' ');
+      if (key && !seen.has(key)) {
+        seen.add(key);
+        mixed.push(q);
+      }
+    }
+  }
+  return [{ id: MIX_ALL_ID, name: 'Everything (all sets mixed)', builtIn: true, virtual: true, questions: mixed }, ...sets];
 }
 
 export const uid = () => Math.random().toString(36).slice(2, 10);

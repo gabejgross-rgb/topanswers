@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { play } from '../lib/sound.js';
 
 export default function GameOver({ game, onPlayAgain, onHome }) {
-  const { config, scores, lightningResult, lightningTeam } = game;
+  const { config, scores, lightningResult } = game;
   const winner = scores[0] === scores[1] ? null : scores[0] > scores[1] ? 0 : 1;
 
   const played = useRef(false);
@@ -27,8 +27,7 @@ export default function GameOver({ game, onPlayAgain, onHome }) {
       {winner === null && <p className="big-text">It's a tie!</p>}
       {lightningResult && (
         <p className="lightning-summary">
-          Lightning Round: {config.teams[lightningTeam]} scored {lightningResult.total} of {config.lightningTarget} —{' '}
-          {lightningResult.won ? 'bonus won!' : 'missed the target.'}
+          Lightning Round: {config.teams[0]} +{lightningResult.totals[0]}, {config.teams[1]} +{lightningResult.totals[1]}
         </p>
       )}
       <div className="home-actions">

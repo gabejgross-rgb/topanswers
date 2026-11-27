@@ -1,6 +1,7 @@
 const SLOTS = 8;
 
-export default function Board({ answers, revealed, onReveal, disabled }) {
+/** `owners[i]` (optional) is the team that gave answer i; its tile is tinted in that team's color. */
+export default function Board({ answers, revealed, onReveal, disabled, owners }) {
   return (
     <div className="board">
       {Array.from({ length: SLOTS }, (_, i) => {
@@ -10,7 +11,7 @@ export default function Board({ answers, revealed, onReveal, disabled }) {
         return (
           <button
             key={i}
-            className={`tile ${shown ? 'tile-shown' : ''}`}
+            className={`tile ${shown ? 'tile-shown' : ''} ${owners?.[i] != null ? `owner-${owners[i]}` : ''}`}
             onClick={() => onReveal?.(i)}
             disabled={disabled || shown}
             aria-label={shown ? `${answer.text}, ${answer.points} points` : `Reveal answer ${i + 1}`}

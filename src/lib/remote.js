@@ -15,7 +15,7 @@ const ENABLED_KEY = 'top-answers.remote-enabled';
 const CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // no 0/O or 1/I/L confusion
 const NETWORK_ERRORS = new Set(['network', 'server-error', 'socket-error', 'socket-closed', 'disconnected']);
 
-export const REMOTE_ACTIONS = new Set(['SHOW_QUESTION', 'BUZZ', 'REVEAL', 'MISS', 'PLAY_OR_PASS', 'REVEAL_ALL', 'NEXT_ROUND', 'UNDO']);
+export const REMOTE_ACTIONS = new Set(['SWAP_QUESTION', 'SHOW_QUESTION', 'BUZZ', 'REVEAL', 'MISS', 'PLAY_OR_PASS', 'REVEAL_ALL', 'NEXT_ROUND', 'UNDO']);
 
 const makeCode = () => Array.from({ length: 4 }, () => CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)]).join('');
 

@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import { currentQuestion, MAX_STRIKES, multiplierFor, statusText } from '../game/reducer.js';
 import { normalizeCode, useHostKeyClient, usePhoneRemote } from '../lib/remote.js';
+import { swapQuestion } from '../game/hostActions.js';
 
 const PHONE_STATUS = {
   connecting: 'Connecting…',
@@ -86,17 +87,66 @@ export function ControllerView({ game, send, title, connected, statusLine, waiti
     </div>
   );
 
-  if (game.screen === 'lightning') {
+  if (game.screen === 'lightning' && game.lightning) {
+    const l = game.lightning;
+    const lq = currentQuestion(game);
+    const ownerOf = (i) => l.guesses.find((g) => g.index === i)?.team;
+    const canPick = l.phase === 'answer' || l.phase === 'done';
     return (
-      <main className="controller">
+      <main className={`controller phase-${l.phase}`}>
         {header}{banner}{scoreLine}
-        <p className="ctl-status">Lightning Round: type the answers on the board. Answers for all five questions:</p>
-        {game.lightningQuestions.map((q, i) => (
-          <section key={q.id || i} className="ctl-lq">
-            <h2>{i + 1}. {q.prompt}</h2>
-            <ol>{q.answers.map((a, ai) => <li key={ai}><span>{a.text}</span><b>{a.points}</b></li>)}</ol>
-          </section>
-        ))}
+        <div className="ctl-meta">
+          <span>Lightning · Question {l.qIdx + 1}/{game.lightningQuestions.length}</span>
+          <span>{config.teams[0]} +{l.totals[0]} · {config.teams[1]} +{l.totals[1]}</span>
+        </div>
+        <p className="ctl-status">{statusText(game)}</p>
+        <h2 className="ctl-question">{lq.prompt}</h2>
+        {!l.questionShown && (
+          <div className="ctl-hidden-q">
+            <span>Hidden from the audience. Read it out, then:</span>
+            <button className="btn btn-big btn-primary" onClick={() => send({ type: 'SHOW_QUESTION' })}>Show question on board</button>
+          </div>
+        )}
+
+        <ol className="ctl-answers">
+          {lq.answers.map((a, i) => (
+            <li key={i}>
+              <button disabled={l.revealed[i] || !canPick} className={l.revealed[i] ? 'revealed' : ''}
+                onClick={() => send({ type: 'REVEAL', index: i })}>
+                <span className="ctl-num">{i + 1}</span>
+                <span className="ctl-text">
+                  <span>{a.text}{ownerOf(i) != null && <span className={`ctl-owner team-${ownerOf(i)}`}>{config.teams[ownerOf(i)]}</span>}</span>
+                  {a.alts?.filter(Boolean).length ? <small>{a.alts.filter(Boolean).join(', ')}</small> : null}
+                </span>
+                <b>{a.points}</b>
+              </button>
+            </li>
+          ))}
+        </ol>
+
+        <div className="ctl-actions">
+          {l.phase === 'buzz' && config.teams.map((t, i) => (
+            <button key={i} className={`btn btn-big team-btn team-${i}`} onClick={() => send({ type: 'BUZZ', team: i })}>{t} buzzed</button>
+          ))}
+          {l.phase === 'answer' && (
+            <button className="btn btn-big btn-danger" onClick={() => send({ type: 'MISS' })}>{config.teams[l.turn]}: not on the board ✕</button>
+          )}
+          {l.phase === 'done' && (
+            <>
+              {l.revealed.some((r) => !r) && <button className="btn btn-big" onClick={() => send({ type: 'REVEAL_ALL' })}>Reveal the rest</button>}
+              <button className="btn btn-big btn-primary" onClick={() => send({ type: 'NEXT_ROUND' })}>
+                {l.qIdx === game.lightningQuestions.length - 1 ? 'Final scores →' : 'Next question →'}
+              </button>
+            </>
+          )}
+          {l.guesses.length === 0 && (
+            <button className="btn btn-ghost" disabled={!game.spare?.length} onClick={() => swapQuestion(game, send)}>
+              {game.spare?.length ? `Swap question (${game.spare.length} spare)` : 'Swap question (none left)'}
+            </button>
+          )}
+          <button className="btn btn-ghost" onClick={() => send({ type: 'UNDO' })}>Undo last action</button>
+        </div>
+        {l.phase === 'answer' && <p className="hint ctl-hint">Tap the answer {config.teams[l.turn]} gives.</p>}
       </main>
     );
   }
@@ -161,6 +211,11 @@ export function ControllerView({ game, send, title, connected, statusLine, waiti
             {round.revealed.some((r) => !r) && <button className="btn btn-big" onClick={() => send({ type: 'REVEAL_ALL' })}>Reveal the rest</button>}
             <button className="btn btn-big btn-primary" onClick={() => send({ type: 'NEXT_ROUND' })}>Next →</button>
           </>
+        )}
+        {round.phase !== 'done' && (
+          <button className="btn btn-ghost" disabled={!game.spare?.length} onClick={() => swapQuestion(game, send)}>
+            {game.spare?.length ? `Swap question (${game.spare.length} spare)` : 'Swap question (none left)'}
+          </button>
         )}
         <button className="btn btn-ghost" onClick={() => send({ type: 'UNDO' })}>Undo last action</button>
       </div>

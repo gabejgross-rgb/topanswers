@@ -3,6 +3,7 @@ import Board from '../components/Board.jsx';
 import Scoreboard from '../components/Scoreboard.jsx';
 import StrikeOverlay from '../components/StrikeOverlay.jsx';
 import { ControllerView } from './Controller.jsx';
+import { swapQuestion } from '../game/hostActions.js';
 import { currentQuestion, MAX_STRIKES, multiplierFor, statusText } from '../game/reducer.js';
 import SoundSettings, { useSoundSettings } from '../components/SoundSettings.jsx';
 
@@ -159,6 +160,13 @@ export default function Round({ game, dispatch, canUndo, onQuit, onRemote, remot
           <button className="btn btn-ghost" onClick={toggleHostView} title="Switch to the host screen with all the answers (H)">
             Host screen <kbd>H</kbd>
           </button>
+          {round.phase !== 'done' && (
+            <button className="btn btn-ghost" disabled={!game.spare.length}
+              title={game.spare.length ? `Replace this question with an unused one (${game.spare.length} left)` : 'No spare questions left in this set'}
+              onClick={() => swapQuestion(game, dispatch)}>
+              Swap question
+            </button>
+          )}
           <button className="btn btn-ghost" disabled={!canUndo} onClick={() => dispatch({ type: 'UNDO' })} title="Ctrl+Z">Undo</button>
           <button className={`btn btn-ghost ${remotes ? 'on' : ''}`} onClick={onRemote}>
             {remotes ? `Phone remote (${remotes})` : 'Phone remote'}

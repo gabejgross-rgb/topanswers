@@ -41,7 +41,8 @@ export default function Setup({ sets, initialConfig, dispatch, onBack }) {
       type: 'START_GAME',
       config: { ...config, teams },
       questions: picked.slice(0, config.rounds),
-      lightningQuestions: config.lightning ? picked.slice(config.rounds, config.rounds + LIGHTNING_COUNT) : [],
+      lightningQuestions: config.lightning ? picked.slice(config.rounds, needed) : [],
+      spare: picked.slice(needed), // used by "Swap question"
     });
   };
 
@@ -101,29 +102,10 @@ export default function Setup({ sets, initialConfig, dispatch, onBack }) {
             Play a Lightning Round at the end
           </label>
           {config.lightning && (
-            <>
-              <label className="field">
-                <span>Points target to win</span>
-                <input type="number" min={50} step={10} value={config.lightningTarget}
-                  onChange={(e) => update({ lightningTarget: Number(e.target.value) || 200 })} />
-              </label>
-              <div className="field">
-                <span>Seconds on the clock</span>
-                <div className="multipliers">
-                  {config.lightningTimes.map((t, i) => (
-                    <label key={i} className="mult">
-                      <small>Player {i + 1}</small>
-                      <input type="number" min={5} max={120} value={t}
-                        onChange={(e) => {
-                          const lightningTimes = [...config.lightningTimes];
-                          lightningTimes[i] = Number(e.target.value) || 20;
-                          update({ lightningTimes });
-                        }} />
-                    </label>
-                  ))}
-                </div>
-              </div>
-            </>
+            <p className="hint">
+              {LIGHTNING_COUNT} face-to-face questions. A player from each team buzzes in; the first to buzz answers first,
+              then the other player gives a different answer. Both score the points for their own answer.
+            </p>
           )}
         </section>
       </div>
@@ -133,6 +115,11 @@ export default function Setup({ sets, initialConfig, dispatch, onBack }) {
           <p className="warn">
             “{set.name}” has {playable.length} playable questions, but this game needs {needed}
             {config.lightning ? ` (${config.rounds} rounds + ${LIGHTNING_COUNT} Lightning)` : ''}.
+          </p>
+        )}
+        {enough && (
+          <p className="hint">
+            {playable.length - needed} spare question{playable.length - needed === 1 ? '' : 's'} available for swapping out repeats.
           </p>
         )}
         <button className="btn btn-primary btn-big" disabled={!enough} onClick={start}>Start game</button>

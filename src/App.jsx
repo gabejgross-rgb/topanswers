@@ -49,7 +49,7 @@ export default function App() {
       screen = <Round game={game} dispatch={dispatch} canUndo={history.past.length > 0} onQuit={() => go('home')} onRemote={openRemote} remotes={remote.remotes} />;
       break;
     case 'lightning':
-      screen = <Lightning game={game} dispatch={dispatch} onRemote={openRemote} remotes={remote.remotes} />;
+      screen = <Lightning game={game} dispatch={dispatch} canUndo={history.past.length > 0} onRemote={openRemote} remotes={remote.remotes} />;
       break;
     case 'over':
       screen = <GameOver game={game} onPlayAgain={() => go('setup')} onHome={() => go('home')} />;

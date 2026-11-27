@@ -517,3 +517,45 @@ a.btn { text-decoration: none; display: inline-block; text-align: center; }
 .sound-tests { display: flex; flex-wrap: wrap; gap: 6px; }
 .sound-tests .btn { font-size: 0.85rem; padding: 0.45em 0.9em; }
 .home-actions.secondary { margin: 0; gap: 6px; }
+
+/* Head-to-head Lightning Round */
+.team-text-0 { color: var(--team-0); }
+.team-text-1 { color: var(--team-1); }
+.lightning-totals { display: flex; gap: 10px; }
+.lightning-total { min-width: 110px; transition: box-shadow 0.25s, border-color 0.25s; }
+.lightning-total.team-0 small { color: var(--team-0); }
+.lightning-total.team-1 small { color: var(--team-1); }
+.lightning-total.is-playing.team-0, .lightning-total.is-winner.team-0 { border-color: var(--team-0); box-shadow: 0 0 22px color-mix(in srgb, var(--team-0) 50%, transparent); }
+.lightning-total.is-playing.team-1, .lightning-total.is-winner.team-1 { border-color: var(--team-1); box-shadow: 0 0 22px color-mix(in srgb, var(--team-1) 50%, transparent); }
+.entry-team { margin: 0; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; }
+.lb-head { margin-bottom: -2px; }
+.lb-team { text-align: center; font-weight: 900; text-transform: uppercase; letter-spacing: 0.05em; }
+.lq-review { margin-top: 18px; width: min(640px, 100%); }
+.lq-list { text-align: left; padding-left: 1.4em; margin: 8px 0; }
+.lq-list li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 4px 0; border-bottom: 1px solid var(--panel-border); }
+.lq-list li span { flex: 1; }
+@media (max-width: 640px) {
+  .lightning-total { min-width: 0; padding: 2px 10px; }
+  .lightning-totals { gap: 6px; }
+  .lb-team { font-size: 0.8rem; }
+}
+.ctl-lq h2 { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.ctl-swap { font-size: 0.8rem; padding: 0.3em 0.8em; flex-shrink: 0; }
+
+/* Lightning Round (face-to-face buzz-in) */
+.tile.owner-0 .tile-back { border-color: var(--team-0); box-shadow: inset 6px 0 0 var(--team-0); }
+.tile.owner-1 .tile-back { border-color: var(--team-1); box-shadow: inset 6px 0 0 var(--team-1); }
+.tile.owner-0 .tile-points { background: var(--team-0); }
+.tile.owner-1 .tile-points { background: var(--team-1); }
+.lightning-badge {
+  background: linear-gradient(90deg, var(--accent), #fff3c4); color: var(--ink); font-weight: 900; padding: 2px 12px;
+  border-radius: 999px; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.05em;
+}
+.guess-chips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; min-height: 32px; }
+.guess-chip { padding: 4px 12px; border-radius: 999px; font-weight: 800; border: 2px solid; background: rgba(0, 0, 0, 0.3); }
+.guess-chip.team-0 { border-color: var(--team-0); }
+.guess-chip.team-1 { border-color: var(--team-1); }
+.guess-chip.miss { opacity: 0.75; }
+.ctl-owner { font-size: 0.75rem; font-weight: 800; padding: 1px 8px; border-radius: 999px; margin-left: 6px; }
+.ctl-owner.team-0 { background: var(--team-0); color: var(--ink); }
+.ctl-owner.team-1 { background: var(--team-1); color: var(--ink); }

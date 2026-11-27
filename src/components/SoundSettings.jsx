@@ -9,8 +9,6 @@ const TESTS = [
   ['win', 'Round won'],
   ['steal', 'Steal!'],
   ['stealFail', 'Steal failed'],
-  ['tick', 'Clock tick'],
-  ['timeup', 'Time up'],
   ['zero', 'No points'],
   ['fanfare', 'Final fanfare'],
 ];

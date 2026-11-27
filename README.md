@@ -45,7 +45,7 @@ so it works on Netlify and locally. Notes:
   (corporate/hotel Wi-Fi, some mobile carriers) block direct connections.
 - Anyone with the room code can control the board. Codes are random; reload the board tab for a new one.
 - If the phone sleeps or the board reloads, the phone reconnects by itself (a board reload starts a fresh game).
-- During the Lightning Round the phone shows all five answer lists; the host still types answers on the board.
+- The phone runs the Lightning Round too: buzz-ins, answers, misses, swaps and next question.
 - **Answer key window on this device** (in the same panel) opens the answers in a second window on the
   board's own computer. That's handy with a laptop and a TV as two screens.
 
@@ -64,7 +64,13 @@ so it works on Netlify and locally. Notes:
 - **Face-off:** `Q` = left team buzzes, `P` = right team buzzes. The host clicks a tile (or presses `1`–`8`) for a correct answer, or `X` if it's not on the board. The #1 answer wins control outright; otherwise the other team gets a chance to beat it.
 - **Play or pass**, then the team in control keeps guessing. `X` = strike. Three strikes and the other team gets one guess to steal the bank.
 - **Multipliers** per round are set on the setup screen.
-- **Lightning Round:** two players, five questions, a clock. The host types each answer. Matches are guessed automatically and can be corrected before revealing. Player 2 gets a buzz on a duplicate answer.
+- **Lightning Round:** five face-to-face questions, each with its own board. One player from each team
+  buzzes in (`Q`/`P`); the first to buzz answers first, then the other player must give a different answer.
+  Both score the points for their own answer (`1`–`8` or tap a tile; `X` = not on the board, 0 points), and
+  the points go straight onto the team scores. Tiles are tinted with the color of the team that found them.
+- **Swap question:** replaces the current question with an unused one from the same set(s), for a repeat or
+  any other reason. In regular rounds this restarts the round (with a confirmation if points are already in
+  the bank); in the Lightning Round it works until someone has answered. Setup shows how many spares are left.
 - `Ctrl+Z` / **Undo** reverses host mistakes during a round. **Fix scores** shows ±5 buttons.
 - **Host screen** (button in the bottom bar, or `H`): switches the whole screen from the audience board to a
   private host view with every answer (and accepted alternates) and all the controls. Tap an answer when a
@@ -74,12 +80,15 @@ so it works on Netlify and locally. Notes:
 - **Sound** (bottom bar, or **Sound settings** on the home screen): volume, mute, a studio-audience
   on/off switch, and a button to preview each effect. All sounds are original and synthesized in the
   browser (no audio files): board ding, strike buzzer, buzz-in, question stinger, round-win and steal
-  fanfares with applause and cheers, crowd "ohh"/"aww", Lightning Round clock and time-up horn, and a
-  final fanfare.
+  fanfares with applause and cheers, crowd "ohh"/"aww", and a final fanfare.
 
 ## Question sets
 
-**Question sets** on the home screen: copy the built-in Starter Pack or start a new set. Up to 8 answers per question, sorted by points automatically. Sets are saved in the browser (localStorage). Use **Export JSON** / **Import JSON** to back them up or move them between computers.
+Built in: the 30-question Starter Pack plus 8 themed packs of 15 (Food & Drink, Around the House, Work &
+School, Kids & Family, Holidays & Parties, Travel & Outdoors, Movies, Music & Games, Sports & Nature): 150
+original questions in all. In setup, **Everything (all sets mixed)** draws from every set, including your own.
+
+**Question sets** on the home screen: copy any built-in set or start a new set. Up to 8 answers per question, sorted by points automatically. Sets are saved in the browser (localStorage). Use **Export JSON** / **Import JSON** to back them up or move them between computers.
 
 ### Generate with AI
 

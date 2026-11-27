@@ -1,6 +1,5 @@
 import { useRef, useState } from 'react';
-import { STARTER_SET } from '../data/starterQuestions.js';
-import { cleanQuestion, parseImportedSet, uid } from '../lib/storage.js';
+import { BUILT_IN_SETS, cleanQuestion, parseImportedSet, uid } from '../lib/storage.js';
 import GeneratePanel from '../components/GeneratePanel.jsx';
 
 const MAX_ANSWERS = 8;
@@ -18,7 +17,7 @@ function download(set) {
 }
 
 export default function Editor({ customSets, onChange, onBack }) {
-  const [selectedId, setSelectedId] = useState(customSets[0]?.id || STARTER_SET.id);
+  const [selectedId, setSelectedId] = useState(customSets[0]?.id || BUILT_IN_SETS[0].id);
   const [openQ, setOpenQ] = useState(null);
   const [error, setError] = useState('');
   const [showGenerate, setShowGenerate] = useState(false);
@@ -31,8 +30,8 @@ export default function Editor({ customSets, onChange, onBack }) {
     setShowGenerate(false);
   };
 
-  const sets = [STARTER_SET, ...customSets];
-  const set = sets.find((s) => s.id === selectedId) || STARTER_SET;
+  const sets = [...BUILT_IN_SETS, ...customSets];
+  const set = sets.find((s) => s.id === selectedId) || BUILT_IN_SETS[0];
   const editable = !set.builtIn;
 
   const saveSet = (next) => onChange(customSets.map((s) => (s.id === next.id ? next : s)));
@@ -52,7 +51,7 @@ export default function Editor({ customSets, onChange, onBack }) {
   const deleteSet = () => {
     if (!window.confirm(`Delete “${set.name}” and all its questions? This can't be undone.`)) return;
     onChange(customSets.filter((s) => s.id !== set.id));
-    setSelectedId(STARTER_SET.id);
+    setSelectedId(BUILT_IN_SETS[0].id);
   };
 
   const addQuestion = () => {

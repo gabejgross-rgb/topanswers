@@ -118,13 +118,18 @@ const raw = [
   ]],
 ];
 
-export const STARTER_SET = {
-  id: 'starter',
-  name: 'Starter Pack',
-  builtIn: true,
-  questions: raw.map(([prompt, answers], i) => ({
-    id: `starter-${i + 1}`,
-    prompt,
-    answers: answers.map(([text, points, ...alts]) => ({ text, points, alts })),
-  })),
-};
+/** Builds a read-only built-in set from the compact [prompt, [[text, points, ...alts], ...]] format. */
+export function makeSet(id, name, rows) {
+  return {
+    id,
+    name,
+    builtIn: true,
+    questions: rows.map(([prompt, answers], i) => ({
+      id: `${id}-${i + 1}`,
+      prompt,
+      answers: answers.map(([text, points, ...alts]) => ({ text, points, alts })),
+    })),
+  };
+}
+
+export const STARTER_SET = makeSet('starter', 'Starter Pack', raw);

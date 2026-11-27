@@ -27,7 +27,7 @@ export default function Home({ onPlay, onEdit }) {
           <li><b>Play or pass:</b> the winning team chooses to play the board or hand it over.</li>
           <li><b>Three strikes:</b> the team in control keeps guessing. Three wrong answers and the other team gets one guess to steal the whole bank.</li>
           <li><b>Multipliers:</b> later rounds can be worth double or triple.</li>
-          <li><b>Lightning Round:</b> the winning team sends two players to answer five questions against the clock. Hit the target to win the bonus.</li>
+          <li><b>Lightning Round:</b> five face-to-face questions. One player from each team buzzes in; the first to buzz answers first, then the other player gives a different answer. Both score the points for their own answer.</li>
         </ol>
         <h2 className="keys-only">Host keys</h2>
         <div className="keys keys-only">

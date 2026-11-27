@@ -1,0 +1,158 @@
+// Themed built-in question sets. All questions are original; point values are made up.
+// Format: [prompt, [[answer, points, ...alternate wordings], ...]]
+import { makeSet } from './starterQuestions.js';
+
+const FOOD = [
+  ['Name a food people eat with their hands.', [['Pizza', 32], ['Burger', 22, 'hamburger'], ['Fries', 14, 'french fries'], ['Chicken Wings', 11, 'wings'], ['Tacos', 9, 'taco'], ['Sandwich', 7], ['Ribs', 5]]],
+  ['Name something you put on toast.', [['Butter', 38], ['Jam', 24, 'jelly'], ['Peanut Butter', 15], ['Avocado', 9], ['Cinnamon Sugar', 6, 'cinnamon'], ['Honey', 5]]],
+  ['Name a food that is often orange.', [['Carrot', 34], ['Orange', 22], ['Cheese', 14, 'cheddar'], ['Pumpkin', 10], ['Sweet Potato', 8], ['Mac and Cheese', 6], ['Cantaloupe', 4]]],
+  ['Name a topping you put on ice cream.', [['Sprinkles', 30], ['Hot Fudge', 25, 'chocolate sauce', 'fudge'], ['Whipped Cream', 15], ['Cherry', 11], ['Nuts', 8, 'peanuts'], ['Caramel', 7]]],
+  ['Name something people order at a coffee shop besides coffee.', [['Tea', 30], ['Muffin', 18], ['Hot Chocolate', 16, 'cocoa'], ['Bagel', 12], ['Croissant', 9], ['Smoothie', 8], ['Cookie', 5]]],
+  ['Name a food people put ketchup on.', [['French Fries', 42, 'fries'], ['Burger', 26, 'hamburger'], ['Hot Dog', 12], ['Eggs', 9], ['Meatloaf', 6], ['Hash Browns', 4]]],
+  ['Name a food that is crunchy.', [['Chips', 34, 'potato chips'], ['Carrots', 18], ['Apples', 14], ['Pretzels', 11], ['Popcorn', 9], ['Nuts', 8], ['Celery', 5]]],
+  ['Name something you might find in a lunchbox.', [['Sandwich', 40], ['Apple', 17, 'fruit'], ['Chips', 14], ['Juice Box', 12, 'juice'], ['Cookies', 9], ['Yogurt', 5]]],
+  ['Name a food associated with Italy.', [['Pizza', 36], ['Spaghetti', 26, 'pasta'], ['Lasagna', 14], ['Gelato', 8], ['Meatballs', 7], ['Ravioli', 5]]],
+  ['Name something people grill at a barbecue.', [['Burgers', 38, 'hamburgers'], ['Hot Dogs', 25], ['Steak', 13], ['Chicken', 11], ['Corn', 6], ['Ribs', 5]]],
+  ['Name a breakfast cereal topping.', [['Milk', 40], ['Bananas', 22, 'banana'], ['Strawberries', 14], ['Sugar', 10], ['Blueberries', 8], ['Raisins', 4]]],
+  ['Name a flavor of potato chip.', [['Barbecue', 32, 'bbq'], ['Sour Cream and Onion', 26, 'sour cream'], ['Salt and Vinegar', 16], ['Plain', 12, 'original', 'salted'], ['Cheddar', 7, 'cheese'], ['Jalapeño', 5, 'jalapeno', 'spicy']]],
+  ['Name a food that is hard to eat neatly.', [['Spaghetti', 30], ['Tacos', 22], ['Ribs', 15], ['Burgers', 12], ['Corn on the Cob', 9, 'corn'], ['Soup', 7], ['Wings', 5]]],
+  ['Name something people drink at breakfast.', [['Coffee', 44], ['Orange Juice', 28, 'juice', 'oj'], ['Milk', 12], ['Tea', 10], ['Water', 4]]],
+  ['Name a dessert you might see at a holiday dinner.', [['Pie', 40, 'pumpkin pie', 'apple pie'], ['Cake', 20], ['Cookies', 15], ['Brownies', 8], ['Cheesecake', 7], ['Fruitcake', 5]]],
+];
+
+const HOME = [
+  ['Name something you find in a refrigerator.', [['Milk', 36], ['Eggs', 18], ['Butter', 12], ['Leftovers', 10], ['Cheese', 9], ['Ketchup', 7], ['Juice', 5]]],
+  ['Name something people keep on their nightstand.', [['Lamp', 30, 'light'], ['Phone', 22, 'cell phone'], ['Alarm Clock', 16, 'clock'], ['Book', 13], ['Glass of Water', 9, 'water'], ['Glasses', 6]]],
+  ['Name something that makes a lot of noise in a house.', [['Vacuum', 30, 'vacuum cleaner'], ['Kids', 20, 'children'], ['Dog', 15, 'barking'], ['Blender', 11], ['TV', 9, 'television'], ['Smoke Alarm', 7, 'alarm'], ['Washing Machine', 4]]],
+  ['Name something you plug in.', [['Phone Charger', 32, 'charger', 'phone'], ['Lamp', 18], ['TV', 15, 'television'], ['Toaster', 11], ['Computer', 10, 'laptop'], ['Hair Dryer', 8]]],
+  ['Name something people store in their garage.', [['Car', 38], ['Tools', 20], ['Bikes', 13, 'bicycle'], ['Lawn Mower', 11, 'mower'], ['Boxes', 9], ['Holiday Decorations', 6, 'decorations']]],
+  ['Name a room in a house.', [['Kitchen', 30], ['Bedroom', 24], ['Bathroom', 18], ['Living Room', 15], ['Dining Room', 7], ['Basement', 4]]],
+  ['Name something people forget to turn off.', [['Lights', 38], ['Stove', 20, 'oven'], ['TV', 14, 'television'], ['Iron', 10], ['Water', 8, 'faucet', 'tap'], ['Coffee Maker', 6]]],
+  ['Name something you find under a couch cushion.', [['Coins', 36, 'change', 'money'], ['Remote', 22, 'tv remote'], ['Crumbs', 15, 'food'], ['Keys', 10], ['Phone', 8], ['Toys', 6]]],
+  ['Name something that gets messy in a kitchen.', [['Sink', 30], ['Stove', 22, 'stovetop'], ['Counter', 18, 'countertop'], ['Floor', 13], ['Microwave', 9], ['Fridge', 5]]],
+  ['Name something people paint.', [['Walls', 40, 'wall'], ['Fence', 16], ['House', 14], ['Nails', 11, 'fingernails'], ['Pictures', 9, 'canvas'], ['Furniture', 6]]],
+  ['Name something you hang on a wall.', [['Pictures', 38, 'photos', 'paintings'], ['Clock', 18], ['Mirror', 16], ['TV', 10], ['Calendar', 9], ['Shelf', 5]]],
+  ['Name something people do on a lazy Sunday.', [['Sleep In', 34, 'sleep', 'nap'], ['Watch TV', 24, 'tv', 'movies'], ['Read', 13], ['Eat Brunch', 11, 'brunch'], ['Lounge in Pajamas', 8, 'pajamas'], ['Play Video Games', 6, 'video games']]],
+  ['Name something that breaks easily.', [['Glass', 34], ['Eggs', 22, 'egg'], ['Phone Screen', 15, 'phone'], ['Plates', 12, 'dishes'], ['Heart', 8], ['Pencil Lead', 5, 'pencil']]],
+  ['Name a reason the doorbell might ring.', [['Delivery', 36, 'package', 'mail'], ['Visitor', 22, 'guest', 'friend'], ['Neighbor', 14], ['Pizza Delivery', 12, 'pizza'], ['Salesperson', 8, 'sales'], ['Trick or Treaters', 5]]],
+  ['Name something people do to get ready for guests.', [['Clean', 44, 'clean the house', 'tidy'], ['Cook', 22, 'make food'], ['Vacuum', 10], ['Set the Table', 9], ['Shower', 7, 'get dressed'], ['Buy Snacks', 5, 'snacks']]],
+];
+
+const WORK_SCHOOL = [
+  ['Name something you find on an office desk.', [['Computer', 34, 'laptop'], ['Pens', 18, 'pen'], ['Stapler', 14], ['Phone', 12], ['Papers', 9, 'paper'], ['Coffee Mug', 7, 'mug', 'coffee']]],
+  ['Name a reason someone might quit their job.', [['Better Pay', 38, 'money', 'more money'], ['Bad Boss', 24, 'boss'], ['Stress', 12], ['Moving', 10, 'relocation'], ['Long Hours', 8, 'hours'], ['Retirement', 5, 'retire']]],
+  ['Name something people do during a boring meeting.', [['Check Phone', 32, 'phone'], ['Doodle', 22, 'draw'], ['Daydream', 16], ['Fall Asleep', 13, 'sleep'], ['Check Email', 9, 'email'], ['Look at the Clock', 5, 'clock']]],
+  ['Name a school subject.', [['Math', 36], ['English', 20, 'reading'], ['Science', 18], ['History', 14], ['Art', 6], ['Gym', 4, 'pe']]],
+  ['Name something students bring to class.', [['Backpack', 28, 'bag'], ['Pencil', 22, 'pen'], ['Notebook', 18, 'paper'], ['Laptop', 12, 'computer'], ['Books', 10, 'textbook'], ['Water Bottle', 6]]],
+  ['Name a job that requires a uniform and a hat.', [['Chef', 30, 'cook'], ['Police Officer', 24, 'police', 'cop'], ['Firefighter', 16], ['Pilot', 12], ['Baseball Player', 9], ['Mail Carrier', 6]]],
+  ['Name something a teacher says a lot.', [['Be Quiet', 34, 'quiet', 'shh'], ['Pay Attention', 20], ['Homework', 15, 'do your homework'], ['Open Your Books', 12], ['Raise Your Hand', 9], ['Good Job', 6]]],
+  ['Name something people do on their lunch break.', [['Eat', 46, 'lunch'], ['Check Phone', 18, 'phone'], ['Take a Walk', 12, 'walk'], ['Run Errands', 9, 'errands'], ['Nap', 7, 'sleep'], ['Read', 5]]],
+  ['Name a job where you work at night.', [['Nurse', 28], ['Security Guard', 22, 'security'], ['Police Officer', 16, 'police'], ['Bartender', 12], ['Doctor', 9], ['Baker', 6]]],
+  ['Name something on a school playground.', [['Swings', 36, 'swing'], ['Slide', 26], ['Monkey Bars', 16], ['Sandbox', 9], ['Seesaw', 7], ['Basketball Hoop', 4, 'hoop']]],
+  ['Name an excuse for being late to class.', [['Overslept', 32, 'slept in', 'alarm'], ['Traffic', 20], ['Missed the Bus', 18, 'bus'], ['Bathroom', 12], ['Forgot Something', 9, 'forgot'], ['Locker Was Stuck', 5, 'locker']]],
+  ['Name something that might be in a teacher\'s desk drawer.', [['Pens', 28, 'pencils'], ['Candy', 20], ['Red Pen', 16, 'grading pen'], ['Stapler', 12], ['Confiscated Phones', 10, 'phones'], ['Tissues', 8]]],
+  ['Name a job that involves a lot of driving.', [['Truck Driver', 38, 'trucker'], ['Taxi Driver', 22, 'taxi', 'cab driver'], ['Delivery Driver', 16, 'delivery'], ['Bus Driver', 12], ['Salesperson', 7, 'sales']]],
+  ['Name something people put on a resume.', [['Work Experience', 38, 'experience', 'jobs'], ['Education', 26, 'school', 'degree'], ['Skills', 14], ['Name', 9], ['References', 7], ['Hobbies', 4]]],
+  ['Name something that happens on the last day of school.', [['Party', 30, 'class party'], ['Yearbooks', 22, 'sign yearbooks'], ['Clean Out Lockers', 14, 'lockers'], ['Say Goodbye', 12, 'goodbyes', 'hugs'], ['Get Out Early', 10, 'early release'], ['Report Cards', 8]]],
+];
+
+const FAMILY = [
+  ['Name something parents tell kids to do every day.', [['Brush Teeth', 34, 'teeth'], ['Clean Room', 22, 'clean up'], ['Homework', 18, 'do homework'], ['Go to Bed', 12, 'bedtime'], ['Eat Vegetables', 8, 'eat'], ['Say Please', 5, 'manners']]],
+  ['Name something kids collect.', [['Trading Cards', 28, 'cards'], ['Stickers', 22], ['Rocks', 16], ['Toys', 12], ['Stuffed Animals', 10, 'plushies'], ['Coins', 7]]],
+  ['Name something babies do a lot.', [['Cry', 40], ['Sleep', 26], ['Eat', 14, 'drink milk'], ['Poop', 10, 'dirty diapers'], ['Smile', 5, 'laugh']]],
+  ['Name a game families play together.', [['Monopoly', 22, 'board games'], ['Cards', 20, 'card games'], ['Charades', 16], ['Hide and Seek', 13], ['Video Games', 11], ['Bingo', 8], ['Pictionary', 6]]],
+  ['Name something grandparents love to do.', [['Bake', 26, 'cook'], ['Garden', 20, 'gardening'], ['Tell Stories', 18, 'stories'], ['Spoil Grandkids', 14, 'spoil'], ['Knit', 9], ['Watch TV', 7]]],
+  ['Name something kids argue about.', [['Toys', 30, 'sharing'], ['TV Remote', 22, 'remote', 'tv'], ['Front Seat', 16, 'shotgun'], ['Who Goes First', 12], ['Last Cookie', 9, 'food', 'dessert'], ['Bedtime', 7]]],
+  ['Name a reason a family might take a road trip.', [['Vacation', 38, 'holiday'], ['Visit Family', 28, 'grandparents', 'relatives'], ['Theme Park', 12, 'amusement park'], ['Camping', 9], ['Wedding', 6], ['Moving', 4]]],
+  ['Name something kids are afraid of at night.', [['Monsters', 36, 'monster'], ['The Dark', 30, 'dark'], ['Noises', 12, 'sounds'], ['Ghosts', 10], ['Bad Dreams', 8, 'nightmares']]],
+  ['Name something every family argues about.', [['Chores', 30], ['Money', 22], ['Dinner', 14, 'what to eat'], ['TV', 12, 'what to watch'], ['Bedtime', 9], ['Holidays', 7]]],
+  ['Name a pet a kid might ask for.', [['Dog', 44, 'puppy'], ['Cat', 22, 'kitten'], ['Hamster', 12], ['Fish', 10], ['Bunny', 7, 'rabbit'], ['Turtle', 3]]],
+  ['Name something kids do when they are bored.', [['Watch TV', 26, 'tv'], ['Play Video Games', 24, 'video games'], ['Complain', 16, 'whine'], ['Bug Their Siblings', 12, 'annoy'], ['Draw', 9, 'color'], ['Go Outside', 7, 'play outside']]],
+  ['Name something that gets passed down in a family.', [['Jewelry', 30, 'ring'], ['Recipes', 22], ['Photos', 16, 'pictures'], ['Furniture', 12], ['Clothes', 9, 'hand-me-downs'], ['Watch', 7]]],
+  ['Name something parents say when they are annoyed.', [['Because I Said So', 34], ['Go to Your Room', 22], ['Stop That', 16], ['I\'m Counting to Three', 12, 'counting'], ['Don\'t Make Me Come Up There', 8], ['Ask Your Mother', 5]]],
+  ['Name a family movie night snack.', [['Popcorn', 50], ['Candy', 18], ['Pizza', 12], ['Chips', 9], ['Ice Cream', 7]]],
+  ['Name something kids need help with.', [['Homework', 38], ['Tying Shoes', 22, 'shoes'], ['Reaching Things', 12, 'reaching'], ['Riding a Bike', 10, 'bike'], ['Cooking', 8], ['Getting Dressed', 6]]],
+];
+
+const HOLIDAYS = [
+  ['Name something you see on a Christmas tree.', [['Lights', 34], ['Ornaments', 26], ['Star', 14], ['Tinsel', 10], ['Angel', 8], ['Candy Canes', 5]]],
+  ['Name a popular Halloween costume.', [['Witch', 26], ['Ghost', 20], ['Vampire', 16], ['Superhero', 13], ['Pirate', 10], ['Princess', 8], ['Zombie', 5]]],
+  ['Name something people do on New Year\'s Eve.', [['Countdown', 30, 'count down'], ['Kiss', 22], ['Party', 18], ['Fireworks', 12], ['Make Resolutions', 9, 'resolutions'], ['Drink Champagne', 7, 'toast']]],
+  ['Name something you find in an Easter basket.', [['Chocolate Bunny', 34, 'chocolate', 'bunny'], ['Eggs', 26, 'easter eggs'], ['Jelly Beans', 16], ['Fake Grass', 10, 'grass'], ['Marshmallow Chicks', 8, 'marshmallows'], ['Toys', 5]]],
+  ['Name something people give on Valentine\'s Day.', [['Flowers', 36, 'roses'], ['Chocolate', 28, 'candy'], ['Cards', 16, 'card'], ['Jewelry', 10], ['Teddy Bear', 7, 'stuffed animal']]],
+  ['Name a food served at Thanksgiving.', [['Turkey', 46], ['Mashed Potatoes', 18, 'potatoes'], ['Stuffing', 14], ['Cranberry Sauce', 8, 'cranberries'], ['Pumpkin Pie', 7, 'pie'], ['Gravy', 5]]],
+  ['Name something people do at a birthday party besides eat cake.', [['Open Presents', 30, 'presents', 'gifts'], ['Play Games', 22, 'games'], ['Sing', 18], ['Dance', 12], ['Hit a Piñata', 9, 'pinata'], ['Take Photos', 6, 'pictures']]],
+  ['Name something people see on the Fourth of July.', [['Fireworks', 50], ['Flags', 18, 'flag'], ['Parade', 12], ['Barbecue', 10, 'bbq', 'cookout'], ['Sparklers', 6]]],
+  ['Name something you might find at a wedding reception.', [['Cake', 30], ['Dance Floor', 22, 'dancing'], ['DJ', 16, 'band', 'music'], ['Champagne', 12, 'toast'], ['Flowers', 9], ['Bouquet Toss', 6, 'bouquet']]],
+  ['Name a holiday when people get a day off work.', [['Christmas', 36], ['Thanksgiving', 22], ['New Year\'s Day', 16, 'new years'], ['Fourth of July', 12, 'independence day'], ['Labor Day', 8], ['Memorial Day', 5]]],
+  ['Name something people put on a birthday cake.', [['Candles', 46], ['Frosting', 18, 'icing'], ['Sprinkles', 14], ['Name', 10, 'writing'], ['Strawberries', 6, 'fruit']]],
+  ['Name something people make a New Year\'s resolution about.', [['Exercise', 34, 'work out', 'gym'], ['Diet', 24, 'eat healthy', 'lose weight'], ['Save Money', 16, 'money'], ['Quit Smoking', 10, 'smoking'], ['Read More', 8, 'reading'], ['Travel', 6]]],
+  ['Name a sound you hear at a party.', [['Music', 40], ['Laughter', 22, 'laughing'], ['Talking', 15, 'chatter'], ['Cheering', 10], ['Glasses Clinking', 7, 'clinking'], ['Balloons Popping', 5]]],
+  ['Name a holiday decoration that lights up.', [['Christmas Lights', 44, 'lights'], ['Jack-o\'-Lantern', 22, 'pumpkin'], ['Candles', 14], ['Menorah', 10], ['Inflatable Snowman', 6, 'inflatable']]],
+  ['Name something you might wrap as a gift.', [['Toy', 26], ['Clothes', 22, 'sweater'], ['Book', 16], ['Jewelry', 13], ['Gift Card', 10], ['Candle', 7]]],
+];
+
+const TRAVEL = [
+  ['Name something people pack for a vacation.', [['Clothes', 32], ['Toothbrush', 18], ['Swimsuit', 15, 'bathing suit'], ['Phone Charger', 12, 'charger'], ['Sunscreen', 10], ['Passport', 8]]],
+  ['Name something that can ruin a vacation.', [['Rain', 32, 'bad weather', 'weather'], ['Getting Sick', 22, 'illness', 'sick'], ['Lost Luggage', 15, 'luggage'], ['Sunburn', 11], ['Delayed Flight', 9, 'flight delay'], ['Bugs', 6]]],
+  ['Name something you do at the airport.', [['Go Through Security', 30, 'security'], ['Wait', 24, 'sit'], ['Eat', 14], ['Check Bags', 12, 'check in'], ['Shop', 9], ['Charge Phone', 6]]],
+  ['Name a popular vacation spot.', [['Beach', 34], ['Hawaii', 18], ['Disney World', 16, 'disney', 'theme park'], ['Las Vegas', 12, 'vegas'], ['Paris', 9], ['Mountains', 6]]],
+  ['Name something you see at the beach.', [['Sand', 30], ['Waves', 20, 'ocean', 'water'], ['Seagulls', 16, 'birds'], ['Umbrellas', 12], ['Seashells', 10, 'shells'], ['Lifeguard', 7]]],
+  ['Name something people buy as a souvenir.', [['T-Shirt', 34, 'shirt'], ['Magnet', 20, 'fridge magnet'], ['Postcard', 14], ['Keychain', 12], ['Mug', 9], ['Snow Globe', 6]]],
+  ['Name an animal you might see on a hike.', [['Deer', 32], ['Squirrel', 22], ['Birds', 15, 'bird'], ['Snake', 11], ['Bear', 9], ['Rabbit', 6]]],
+  ['Name something people do on a long flight.', [['Sleep', 38, 'nap'], ['Watch Movies', 26, 'movies'], ['Read', 13], ['Eat', 9, 'snack'], ['Listen to Music', 7, 'music'], ['Walk the Aisle', 4, 'stretch']]],
+  ['Name something you need to go camping.', [['Tent', 40], ['Sleeping Bag', 22], ['Flashlight', 12], ['Firewood', 9, 'wood'], ['Food', 8], ['Bug Spray', 6]]],
+  ['Name something people do at a hotel.', [['Sleep', 36], ['Swim', 18, 'pool'], ['Order Room Service', 14, 'room service'], ['Watch TV', 12], ['Eat Free Breakfast', 9, 'breakfast'], ['Jump on the Bed', 5]]],
+  ['Name a reason you might get pulled over.', [['Speeding', 52], ['Running a Red Light', 18, 'red light'], ['Broken Taillight', 10, 'taillight'], ['Not Wearing a Seatbelt', 8, 'seatbelt'], ['Expired Tags', 6, 'tags']]],
+  ['Name something people forget to pack.', [['Toothbrush', 34], ['Phone Charger', 26, 'charger'], ['Socks', 12], ['Underwear', 10], ['Medicine', 8], ['Sunscreen', 5]]],
+  ['Name a way to get around a big city.', [['Subway', 30, 'train', 'metro'], ['Taxi', 24, 'cab'], ['Bus', 18], ['Walk', 14, 'walking'], ['Bike', 7, 'bicycle'], ['Car', 5, 'drive']]],
+  ['Name something you see in a national park.', [['Trees', 28, 'forest'], ['Wildlife', 22, 'animals'], ['Mountains', 16], ['Waterfall', 12], ['Hiking Trails', 10, 'trails'], ['Park Rangers', 6, 'ranger']]],
+  ['Name a ride at an amusement park.', [['Roller Coaster', 46, 'coaster'], ['Ferris Wheel', 20], ['Bumper Cars', 12], ['Carousel', 9, 'merry-go-round'], ['Log Ride', 7, 'water ride'], ['Teacups', 4]]],
+];
+
+const ENTERTAINMENT = [
+  ['Name a type of movie.', [['Comedy', 30], ['Action', 24], ['Horror', 18, 'scary'], ['Romance', 12, 'rom-com'], ['Drama', 8], ['Animated', 5, 'cartoon']]],
+  ['Name something people do at a concert.', [['Sing Along', 30, 'sing'], ['Dance', 26], ['Take Videos', 16, 'record', 'film'], ['Cheer', 12, 'scream'], ['Buy a T-Shirt', 8, 'merch'], ['Hold Up Lights', 5, 'phone lights']]],
+  ['Name a musical instrument.', [['Guitar', 34], ['Piano', 26], ['Drums', 18], ['Violin', 10], ['Trumpet', 6], ['Flute', 4]]],
+  ['Name something people binge-watch.', [['TV Shows', 36, 'shows', 'series'], ['Reality TV', 18, 'reality shows'], ['Cooking Shows', 12], ['Documentaries', 11], ['Cartoons', 9, 'anime'], ['Movies', 7]]],
+  ['Name a reason people go to the movies.', [['New Release', 28, 'new movie'], ['Date Night', 24, 'date'], ['Popcorn', 14], ['Big Screen', 13], ['Get Out of the House', 9], ['Air Conditioning', 5]]],
+  ['Name a type of music.', [['Rock', 28], ['Pop', 24], ['Country', 18], ['Hip-Hop', 14, 'rap'], ['Jazz', 8], ['Classical', 5]]],
+  ['Name something people do while watching a scary movie.', [['Scream', 32], ['Cover Their Eyes', 26, 'cover eyes'], ['Hide Under a Blanket', 14, 'blanket'], ['Jump', 12], ['Grab Someone', 9, 'hold hands'], ['Leave the Lights On', 5]]],
+  ['Name a board game.', [['Monopoly', 34], ['Scrabble', 18], ['Chess', 15], ['Checkers', 11], ['Clue', 9], ['Sorry', 7]]],
+  ['Name a famous superhero power.', [['Flying', 38, 'flight'], ['Super Strength', 22, 'strength'], ['Invisibility', 14], ['Super Speed', 12, 'speed'], ['X-Ray Vision', 8], ['Laser Eyes', 4]]],
+  ['Name something on a talk show set.', [['Couch', 30, 'chairs'], ['Desk', 22], ['Band', 16, 'music'], ['Audience', 14], ['Coffee Mugs', 9, 'mugs'], ['City Skyline', 5, 'skyline']]],
+  ['Name a card game.', [['Poker', 30], ['Go Fish', 20], ['Solitaire', 16], ['Crazy Eights', 12], ['Blackjack', 10], ['Rummy', 6]]],
+  ['Name something kids watch on Saturday mornings.', [['Cartoons', 56], ['Sports', 12], ['Movies', 10], ['Game Shows', 8], ['Cooking Shows', 6]]],
+  ['Name a reason people sing in the shower.', [['Acoustics', 30, 'sounds good', 'echo'], ['No One Is Listening', 24, 'privacy', 'alone'], ['Happy', 16, 'good mood'], ['Bored', 12], ['Song Stuck in Their Head', 10, 'stuck song'], ['Practice', 5]]],
+  ['Name something you might see at a circus.', [['Clowns', 38, 'clown'], ['Acrobats', 20], ['Elephants', 14], ['Lion Tamer', 10, 'lions'], ['Tightrope Walker', 9, 'tightrope'], ['Juggler', 6]]],
+  ['Name something people do at a karaoke night.', [['Sing', 46], ['Dance', 18], ['Laugh', 12], ['Cheer', 10], ['Pick a Song', 7], ['Get Embarrassed', 5]]],
+];
+
+const SPORTS_NATURE = [
+  ['Name a sport you play with a racket.', [['Tennis', 50], ['Badminton', 18], ['Pickleball', 12], ['Squash', 8], ['Ping Pong', 6, 'table tennis'], ['Racquetball', 4]]],
+  ['Name something you see at a baseball game.', [['Hot Dogs', 30, 'hot dog'], ['Players', 20], ['Bats', 15], ['Fans', 13, 'crowd'], ['Umpire', 9], ['Mascot', 7]]],
+  ['Name a sport in the Winter Olympics.', [['Skiing', 32, 'ski'], ['Figure Skating', 24, 'skating'], ['Hockey', 18, 'ice hockey'], ['Snowboarding', 12], ['Bobsled', 8], ['Curling', 5]]],
+  ['Name something people do to stay fit.', [['Run', 32, 'running', 'jog'], ['Go to the Gym', 24, 'gym'], ['Walk', 15, 'walking'], ['Swim', 11], ['Yoga', 9], ['Bike', 6, 'cycling']]],
+  ['Name an animal known for being fast.', [['Cheetah', 50], ['Horse', 14], ['Rabbit', 10, 'hare'], ['Greyhound', 8, 'dog'], ['Falcon', 7, 'bird'], ['Gazelle', 6]]],
+  ['Name an animal that lives in the ocean.', [['Shark', 30], ['Whale', 24], ['Dolphin', 18], ['Octopus', 10], ['Fish', 9], ['Jellyfish', 6]]],
+  ['Name something you see in the night sky.', [['Stars', 44], ['Moon', 32], ['Planets', 8], ['Airplanes', 6, 'planes'], ['Shooting Stars', 5, 'meteors']]],
+  ['Name an animal you might see at the zoo.', [['Lion', 28], ['Elephant', 22], ['Giraffe', 18], ['Monkey', 14], ['Zebra', 9], ['Penguin', 6]]],
+  ['Name something a coach yells.', [['Hustle', 26, 'run', 'faster'], ['Go Go Go', 20, 'go'], ['Defense', 16], ['Pass the Ball', 14, 'pass'], ['Good Job', 12], ['Time Out', 8]]],
+  ['Name a type of weather.', [['Rain', 32], ['Sunny', 24, 'sun'], ['Snow', 18], ['Cloudy', 10], ['Windy', 8, 'wind'], ['Thunderstorm', 5, 'storm']]],
+  ['Name an insect people don\'t like.', [['Mosquito', 34], ['Cockroach', 26, 'roach'], ['Spider', 14], ['Fly', 11], ['Wasp', 8, 'bee'], ['Ant', 5]]],
+  ['Name something people do at the gym.', [['Lift Weights', 36, 'weights'], ['Run on a Treadmill', 24, 'treadmill', 'run'], ['Take a Class', 12, 'classes'], ['Stretch', 10], ['Swim', 8], ['Take Selfies', 6, 'selfies']]],
+  ['Name a flower.', [['Rose', 44], ['Daisy', 18], ['Tulip', 14], ['Sunflower', 10], ['Lily', 8], ['Daffodil', 4]]],
+  ['Name a famous sporting event.', [['Super Bowl', 44], ['World Series', 18], ['Olympics', 16], ['World Cup', 12], ['Kentucky Derby', 6]]],
+  ['Name an animal that hibernates.', [['Bear', 60], ['Groundhog', 12], ['Bat', 10], ['Squirrel', 8], ['Frog', 5], ['Snake', 3]]],
+];
+
+export const MORE_SETS = [
+  makeSet('food', 'Food & Drink', FOOD),
+  makeSet('home', 'Around the House', HOME),
+  makeSet('work-school', 'Work & School', WORK_SCHOOL),
+  makeSet('family', 'Kids & Family', FAMILY),
+  makeSet('holidays', 'Holidays & Parties', HOLIDAYS),
+  makeSet('travel', 'Travel & Outdoors', TRAVEL),
+  makeSet('entertainment', 'Movies, Music & Games', ENTERTAINMENT),
+  makeSet('sports-nature', 'Sports & Nature', SPORTS_NATURE),
+];
