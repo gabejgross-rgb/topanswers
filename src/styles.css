@@ -494,3 +494,12 @@ a.btn { text-decoration: none; display: inline-block; text-align: center; }
 .join h1 { font-size: 1.8rem; }
 .join-form { display: flex; flex-direction: column; gap: 10px; width: min(320px, 100%); }
 .join-form input { font-size: 2rem; text-align: center; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 800; }
+
+/* Face-off question hidden until the host shows it */
+.question-hidden { color: var(--muted); font-style: italic; font-weight: 700; }
+.question-in { animation: question-in 0.45s ease-out; }
+@keyframes question-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
+.ctl-hidden-q {
+  display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 12px;
+  background: rgba(255, 181, 71, 0.12); border: 1px dashed var(--accent); font-weight: 600; font-size: 0.9rem;
+}

@@ -42,6 +42,7 @@ export default function Round({ game, dispatch, canUndo, onQuit, onRemote, remot
       if (k === 'q') dispatch({ type: 'BUZZ', team: 0 });
       else if (k === 'p') dispatch({ type: 'BUZZ', team: 1 });
       else if (k === 'x') dispatch({ type: 'MISS' });
+      else if (k === 's' && !e.ctrlKey && !e.metaKey) dispatch({ type: 'SHOW_QUESTION' });
       else if (/^[1-8]$/.test(k)) dispatch({ type: 'REVEAL', index: Number(k) - 1 });
       else if (k === 'h' && !e.ctrlKey && !e.metaKey && !e.altKey) toggleHostViewRef.current();
     };
@@ -88,7 +89,13 @@ export default function Round({ game, dispatch, canUndo, onQuit, onRemote, remot
         )}
       />
 
-      <h2 className="question">{q.prompt}</h2>
+      {round.questionShown ? (
+        <h2 className="question question-in">{q.prompt}</h2>
+      ) : (
+        <h2 className="question question-hidden">
+          {roundIdx === 0 ? 'Get ready for the first face-off…' : `Round ${roundIdx + 1}: get ready for the face-off…`}
+        </h2>
+      )}
 
       <Board answers={q.answers} revealed={round.revealed} onReveal={(index) => dispatch({ type: 'REVEAL', index })} />
 
@@ -103,6 +110,12 @@ export default function Round({ game, dispatch, canUndo, onQuit, onRemote, remot
 
       <div className="host-bar">
         <div className="host-actions">
+          {round.phase === 'faceoff' && !round.questionShown && (
+            <button className="btn btn-primary" onClick={() => dispatch({ type: 'SHOW_QUESTION' })}
+              title="Reveal the question on the board (S). Read it from the host screen, phone remote or answer key first.">
+              Show question <kbd>S</kbd>
+            </button>
+          )}
           {round.phase === 'faceoff' && round.buzzed === null && (
             <>
               <button className="btn team-btn team-0" onClick={() => dispatch({ type: 'BUZZ', team: 0 })}>{A} buzzed <kbd>Q</kbd></button>

@@ -58,6 +58,9 @@ so it works on Netlify and locally. Notes:
 
 ## Playing
 
+- **Hidden question:** each round starts with the question hidden on the audience board ("get ready for the
+  face-off…"). Read it from the host screen, phone remote or answer key, then press **Show question** (`S`).
+  It also appears automatically as soon as a team buzzes in.
 - **Face-off:** `Q` = left team buzzes, `P` = right team buzzes. The host clicks a tile (or presses `1`–`8`) for a correct answer, or `X` if it's not on the board. The #1 answer wins control outright; otherwise the other team gets a chance to beat it.
 - **Play or pass**, then the team in control keeps guessing. `X` = strike. Three strikes and the other team gets one guess to steal the bank.
 - **Multipliers** per round are set on the setup screen.

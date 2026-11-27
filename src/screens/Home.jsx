@@ -23,6 +23,8 @@ export default function Home({ onPlay, onEdit }) {
         </ol>
         <h2 className="keys-only">Host keys</h2>
         <div className="keys keys-only">
+          <span><kbd>S</kbd> show the face-off question</span>
+          <span><kbd>H</kbd> host screen / audience board</span>
           <span><kbd>Q</kbd> left team buzzes</span>
           <span><kbd>P</kbd> right team buzzes</span>
           <span><kbd>1</kbd>–<kbd>8</kbd> reveal answer</span>

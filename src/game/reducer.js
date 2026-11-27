@@ -31,6 +31,7 @@ export function initialGame() {
 function newRound(question) {
   return {
     phase: 'faceoff',
+    questionShown: false, // the audience board hides the question until the host shows it
     revealed: question.answers.map(() => false),
     bank: 0,
     strikes: 0,
@@ -65,13 +66,13 @@ function reveal(state, index) {
 
   if (round.phase === 'done') {
     // Showing leftover answers after the round: no points.
-    return withFx({ ...state, round: { ...round, revealed } }, 'reveal');
+    return withFx({ ...state, round: { ...round, revealed, questionShown: true } }, 'reveal');
   }
   if (round.phase === 'decide') return state;
 
   if (round.phase === 'faceoff') {
     if (round.turn === null) return state; // nobody has buzzed in yet
-    const r = { ...round, revealed, bank: round.bank + points, lastMiss: null };
+    const r = { ...round, revealed, bank: round.bank + points, lastMiss: null, questionShown: true };
     if (index === 0) return withFx({ ...state, round: { ...r, phase: 'decide', control: round.turn } }, 'reveal');
     if (!round.firstHit) {
       // First answer hit but wasn't #1: the other team gets a chance to beat it.
@@ -81,7 +82,7 @@ function reveal(state, index) {
     return withFx({ ...state, round: { ...r, phase: 'decide', control } }, 'reveal');
   }
 
-  const r = { ...round, revealed, bank: round.bank + points, lastMiss: null };
+  const r = { ...round, revealed, bank: round.bank + points, lastMiss: null, questionShown: true };
   if (round.phase === 'play') {
     if (revealed.every(Boolean)) return award(state, r, round.control);
     return withFx({ ...state, round: r }, 'reveal');
@@ -127,10 +128,15 @@ export function gameReducer(state, action) {
       };
     }
 
+    case 'SHOW_QUESTION': {
+      if (state.screen !== 'round' || state.round.questionShown) return state;
+      return { ...state, round: { ...state.round, questionShown: true } };
+    }
+
     case 'BUZZ': {
       const round = state.round;
       if (state.screen !== 'round' || round.phase !== 'faceoff' || round.buzzed !== null) return state;
-      return withFx({ ...state, round: { ...round, buzzed: action.team, turn: action.team } }, 'buzz');
+      return withFx({ ...state, round: { ...round, buzzed: action.team, turn: action.team, questionShown: true } }, 'buzz');
     }
 
     case 'REVEAL':
@@ -211,6 +217,7 @@ export function statusText(game) {
   const name = (t) => (t === 0 ? A : B);
   switch (r.phase) {
     case 'faceoff':
+      if (!r.questionShown) return 'Face-off! Read the question, then show it on the board.';
       if (r.turn === null) return 'Face-off! First to buzz in answers.';
       if (r.firstHit) return `${name(r.turn)}: beat that answer to win control!`;
       return `${name(r.turn)} buzzed in — what's your answer?`;

@@ -121,6 +121,12 @@ export function ControllerView({ game, send, title, connected, statusLine, waiti
       </div>
       <p className="ctl-status">{statusText(game)}</p>
       <h2 className="ctl-question">{q.prompt}</h2>
+      {round.questionShown === false && (
+        <div className="ctl-hidden-q">
+          <span>Hidden from the audience. Read it out, then:</span>
+          <button className="btn btn-big btn-primary" onClick={() => send({ type: 'SHOW_QUESTION' })}>Show question on board</button>
+        </div>
+      )}
 
       <ol className="ctl-answers">
         {q.answers.map((a, i) => (
