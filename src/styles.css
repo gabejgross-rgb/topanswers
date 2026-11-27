@@ -509,3 +509,11 @@ a.btn { text-decoration: none; display: inline-block; text-align: center; }
 .gen-progress p { margin: 6px 0 0; font-weight: 700; }
 .gen-bar { height: 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
 .gen-bar span { display: block; height: 100%; background: linear-gradient(90deg, var(--tile-edge), var(--accent)); transition: width 0.4s ease; }
+
+/* Sound settings */
+.sound-panel { width: min(560px, 100%); text-align: left; }
+.modal { text-align: left; }
+.sound-panel input[type=range] { width: 100%; accent-color: var(--accent); padding: 0; }
+.sound-tests { display: flex; flex-wrap: wrap; gap: 6px; }
+.sound-tests .btn { font-size: 0.85rem; padding: 0.45em 0.9em; }
+.home-actions.secondary { margin: 0; gap: 6px; }

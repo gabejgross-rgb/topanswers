@@ -1,4 +1,8 @@
+import { useState } from 'react';
+import SoundSettings from '../components/SoundSettings.jsx';
+
 export default function Home({ onPlay, onEdit }) {
+  const [showSound, setShowSound] = useState(false);
   return (
     <main className="screen home">
       <h1 className="logo">
@@ -10,7 +14,11 @@ export default function Home({ onPlay, onEdit }) {
         <button className="btn btn-primary btn-big" onClick={onPlay}>New game</button>
         <button className="btn btn-big" onClick={onEdit}>Question sets</button>
       </div>
-      <a className="btn btn-ghost" href="?remote">Use as phone remote</a>
+      <div className="home-actions secondary">
+        <a className="btn btn-ghost" href="?remote">Use as phone remote</a>
+        <button className="btn btn-ghost" onClick={() => setShowSound(true)}>Sound settings</button>
+      </div>
+      {showSound && <SoundSettings onClose={() => setShowSound(false)} />}
 
       <section className="how-to">
         <h2>How to play</h2>

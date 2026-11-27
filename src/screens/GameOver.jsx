@@ -1,11 +1,16 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { play } from '../lib/sound.js';
 
 export default function GameOver({ game, onPlayAgain, onHome }) {
   const { config, scores, lightningResult, lightningTeam } = game;
   const winner = scores[0] === scores[1] ? null : scores[0] > scores[1] ? 0 : 1;
 
-  useEffect(() => { play('win'); }, []);
+  const played = useRef(false);
+  useEffect(() => {
+    if (played.current) return; // React dev mode runs effects twice
+    played.current = true;
+    play('fanfare');
+  }, []);
 
   return (
     <main className="screen over center-screen">

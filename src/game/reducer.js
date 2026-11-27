@@ -87,7 +87,7 @@ function reveal(state, index) {
     if (revealed.every(Boolean)) return award(state, r, round.control);
     return withFx({ ...state, round: r }, 'reveal');
   }
-  if (round.phase === 'steal') return award(state, r, other(round.control));
+  if (round.phase === 'steal') return award(state, r, other(round.control), 'steal');
   return state;
 }
 
@@ -106,7 +106,7 @@ function miss(state) {
     return withFx({ ...state, round: { ...round, strikes, phase, lastMiss: 'play' } }, 'strike');
   }
   if (round.phase === 'steal') {
-    return award(state, { ...round, lastMiss: 'steal' }, round.control, 'strike');
+    return award(state, { ...round, lastMiss: 'steal' }, round.control, 'stealFail');
   }
   return state;
 }
@@ -130,7 +130,7 @@ export function gameReducer(state, action) {
 
     case 'SHOW_QUESTION': {
       if (state.screen !== 'round' || state.round.questionShown) return state;
-      return { ...state, round: { ...state.round, questionShown: true } };
+      return withFx({ ...state, round: { ...state.round, questionShown: true } }, 'question');
     }
 
     case 'BUZZ': {

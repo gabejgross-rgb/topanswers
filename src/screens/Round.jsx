@@ -4,7 +4,7 @@ import Scoreboard from '../components/Scoreboard.jsx';
 import StrikeOverlay from '../components/StrikeOverlay.jsx';
 import { ControllerView } from './Controller.jsx';
 import { currentQuestion, MAX_STRIKES, multiplierFor, statusText } from '../game/reducer.js';
-import { isMuted, setMuted } from '../lib/sound.js';
+import SoundSettings, { useSoundSettings } from '../components/SoundSettings.jsx';
 
 const MULT_LABEL = { 1: '', 2: 'Double points', 3: 'Triple points' };
 const HOST_VIEW_KEY = 'top-answers.host-screen';
@@ -20,7 +20,8 @@ export default function Round({ game, dispatch, canUndo, onQuit, onRemote, remot
   const { round, config, scores, roundIdx } = game;
   const q = currentQuestion(game);
   const [tools, setTools] = useState(false);
-  const [muted, setMutedState] = useState(isMuted());
+  const sound = useSoundSettings();
+  const [showSound, setShowSound] = useState(false);
   // Host screen: swaps the audience board for a private view with every answer and all controls,
   // so the host can run the game from this device alone. Remembered for this tab across reloads.
   const [hostView, setHostView] = useState(() => sessionStorage.getItem(HOST_VIEW_KEY) === '1');
@@ -165,13 +166,14 @@ export default function Round({ game, dispatch, canUndo, onQuit, onRemote, remot
           {canFullscreen && (
             <button className="btn btn-ghost" onClick={toggleFullscreen}>Full screen</button>
           )}
-          <button className="btn btn-ghost" onClick={() => { setMuted(!muted); setMutedState(!muted); }}>{muted ? 'Sound off' : 'Sound on'}</button>
+          <button className={`btn btn-ghost ${sound.muted ? '' : 'on'}`} onClick={() => setShowSound(true)}>{sound.muted ? 'Sound: off' : 'Sound'}</button>
           <button className={`btn btn-ghost ${tools ? 'on' : ''}`} onClick={() => setTools(!tools)}>Fix scores</button>
           <button className="btn btn-ghost" onClick={() => { if (window.confirm('Quit this game?')) onQuit(); }}>Quit</button>
         </div>
       </div>
 
       <StrikeOverlay fx={game.fx} count={strikeCount} />
+      {showSound && <SoundSettings onClose={() => setShowSound(false)} />}
     </main>
   );
 }

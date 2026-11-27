@@ -71,6 +71,11 @@ so it works on Netlify and locally. Notes:
   player says it. **Show audience board** (or `H` again) switches back, with your actions already applied.
   Handy when you're hosting from one laptop or phone and turn it toward the players to show the board.
 - **Phone remote** puts the answers and all host controls on your phone (see below).
+- **Sound** (bottom bar, or **Sound settings** on the home screen): volume, mute, a studio-audience
+  on/off switch, and a button to preview each effect. All sounds are original and synthesized in the
+  browser (no audio files): board ding, strike buzzer, buzz-in, question stinger, round-win and steal
+  fanfares with applause and cheers, crowd "ohh"/"aww", Lightning Round clock and time-up horn, and a
+  final fanfare.
 
 ## Question sets
 

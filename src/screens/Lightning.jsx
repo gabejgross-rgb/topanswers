@@ -54,7 +54,7 @@ export default function Lightning({ game, dispatch, onRemote, remotes }) {
   useEffect(() => {
     if (won && !celebrated.current) {
       celebrated.current = true;
-      play('win');
+      play('fanfare');
     }
   }, [won]);
 
@@ -94,7 +94,7 @@ export default function Lightning({ game, dispatch, onRemote, remotes }) {
     if (text) {
       const match = matchAnswer(text, questions[current].answers);
       if (player === 1 && entries[0][current].text && match >= 0 && match === entries[0][current].match) {
-        play('buzz');
+        play('zero');
         setNotice('Duplicate! Try again.');
         setDraft('');
         return;
@@ -207,7 +207,7 @@ export default function Lightning({ game, dispatch, onRemote, remotes }) {
                       disabled={!clickable}
                       onClick={() => {
                         updateEntry(p, i, { shown: true });
-                        play(pointsOf(p, i) > 0 ? 'reveal' : 'strike');
+                        play(pointsOf(p, i) > 0 ? 'reveal' : 'zero');
                       }}
                     >
                       {e.shown ? (
