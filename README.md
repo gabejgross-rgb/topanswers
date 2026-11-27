@@ -76,6 +76,21 @@ so it works on Netlify and locally. Notes:
 
 **Question sets** on the home screen: copy the built-in Starter Pack or start a new set. Up to 8 answers per question, sorted by points automatically. Sets are saved in the browser (localStorage). Use **Export JSON** / **Import JSON** to back them up or move them between computers.
 
+### Generate with AI
+
+**Question sets → ✨ Generate with AI**: enter a topic (plus an optional style and how many questions) and
+Claude writes a new set with ranked answers, points and accepted alternate wordings. It's saved like any
+other set, so you can edit it afterwards. Point values are invented, not from a real survey.
+
+Setup (one time): create an API key at console.anthropic.com, then in Netlify go to **Site configuration →
+Environment variables**, add `ANTHROPIC_API_KEY` and redeploy. The key stays on Netlify: the page calls
+`netlify/edge-functions/generate-survey.js`, which calls Claude (`claude-opus-5-5`, low effort, structured JSON output)
+and streams the result back. The function only accepts requests from the site's own pages and caps a
+request at 15 questions. A 10-question set typically costs a few cents.
+
+It only runs where the edge function runs: on Netlify, or locally with `npx netlify dev` (with
+`ANTHROPIC_API_KEY` in your environment). The plain `npm run dev` server shows a message instead.
+
 JSON format:
 
 ```json

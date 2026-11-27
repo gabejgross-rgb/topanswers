@@ -503,3 +503,9 @@ a.btn { text-decoration: none; display: inline-block; text-align: center; }
   display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 12px;
   background: rgba(255, 181, 71, 0.12); border: 1px dashed var(--accent); font-weight: 600; font-size: 0.9rem;
 }
+
+/* Generate with AI panel (question set editor) */
+.generate-panel { width: min(520px, 100%); }
+.gen-progress p { margin: 6px 0 0; font-weight: 700; }
+.gen-bar { height: 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+.gen-bar span { display: block; height: 100%; background: linear-gradient(90deg, var(--tile-edge), var(--accent)); transition: width 0.4s ease; }

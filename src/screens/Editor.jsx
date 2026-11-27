@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { STARTER_SET } from '../data/starterQuestions.js';
 import { cleanQuestion, parseImportedSet, uid } from '../lib/storage.js';
+import GeneratePanel from '../components/GeneratePanel.jsx';
 
 const MAX_ANSWERS = 8;
 const blankAnswer = () => ({ text: '', points: '', alts: [] });
@@ -20,7 +21,15 @@ export default function Editor({ customSets, onChange, onBack }) {
   const [selectedId, setSelectedId] = useState(customSets[0]?.id || STARTER_SET.id);
   const [openQ, setOpenQ] = useState(null);
   const [error, setError] = useState('');
+  const [showGenerate, setShowGenerate] = useState(false);
   const fileRef = useRef(null);
+
+  const addGenerated = (generated) => {
+    onChange([...customSets, generated]);
+    setSelectedId(generated.id);
+    setOpenQ(null);
+    setShowGenerate(false);
+  };
 
   const sets = [STARTER_SET, ...customSets];
   const set = sets.find((s) => s.id === selectedId) || STARTER_SET;
@@ -80,6 +89,7 @@ export default function Editor({ customSets, onChange, onBack }) {
           ))}
           <div className="set-list-actions">
             <button className="btn btn-primary" onClick={() => addSet(null)}>+ New set</button>
+            <button className="btn" onClick={() => setShowGenerate(true)}>✨ Generate with AI</button>
             <button className="btn" onClick={() => fileRef.current?.click()}>Import JSON</button>
             <input ref={fileRef} type="file" accept=".json,application/json" hidden
               onChange={(e) => { if (e.target.files[0]) importFile(e.target.files[0]); e.target.value = ''; }} />
@@ -156,6 +166,7 @@ export default function Editor({ customSets, onChange, onBack }) {
           {editable && <button className="btn btn-primary" onClick={addQuestion}>+ Add question</button>}
         </section>
       </div>
+      {showGenerate && <GeneratePanel onCreated={addGenerated} onClose={() => setShowGenerate(false)} />}
     </main>
   );
 }

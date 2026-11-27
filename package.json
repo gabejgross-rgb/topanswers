@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
     "peerjs": "^1.5.5",
     "qrcode-generator": "^2.0.4",
     "react": "^19.0.0",
