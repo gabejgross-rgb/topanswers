@@ -5,6 +5,8 @@ import { play } from './lib/sound.js';
 import { markPlayed } from './lib/history.js';
 import { useBoardRemote, useHostKeyBroadcast } from './lib/remote.js';
 import RemotePanel from './components/RemotePanel.jsx';
+import HolidayDecor from './components/HolidayDecor.jsx';
+import { useHoliday } from './lib/holiday.js';
 import Home from './screens/Home.jsx';
 import Setup from './screens/Setup.jsx';
 import Round from './screens/Round.jsx';
@@ -44,7 +46,8 @@ export default function App() {
   const closeRemote = useCallback(() => setShowRemote(false), []);
 
   const go = (screen) => dispatch({ type: 'GO', screen });
-  const sets = allSets(customSets);
+  const holiday = useHoliday();
+  const sets = allSets(customSets, holiday);
 
   let screen;
   switch (game.screen) {
@@ -69,6 +72,7 @@ export default function App() {
 
   return (
     <>
+      <HolidayDecor screen={game.screen} />
       {screen}
       {showRemote && <RemotePanel remote={remote} onClose={closeRemote} />}
     </>

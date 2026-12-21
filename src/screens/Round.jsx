@@ -6,6 +6,7 @@ import { ControllerView } from './Controller.jsx';
 import { swapQuestion } from '../game/hostActions.js';
 import { currentQuestion, MAX_STRIKES, multiplierFor, statusText } from '../game/reducer.js';
 import SoundSettings, { useSoundSettings } from '../components/SoundSettings.jsx';
+import { HolidayButton } from '../components/HolidaySettings.jsx';
 
 const MULT_LABEL = { 1: '', 2: 'Double points', 3: 'Triple points' };
 const HOST_VIEW_KEY = 'top-answers.host-screen';
@@ -175,6 +176,7 @@ export default function Round({ game, dispatch, canUndo, onQuit, onRemote, remot
             <button className="btn btn-ghost" onClick={toggleFullscreen}>Full screen</button>
           )}
           <button className={`btn btn-ghost ${sound.muted ? '' : 'on'}`} onClick={() => setShowSound(true)}>{sound.muted ? 'Sound: off' : 'Sound'}</button>
+          <HolidayButton onlyWhenActive />
           <button className={`btn btn-ghost ${tools ? 'on' : ''}`} onClick={() => setTools(!tools)}>Fix scores</button>
           <button className="btn btn-ghost" onClick={() => { if (window.confirm('Quit this game?')) onQuit(); }}>Quit</button>
         </div>

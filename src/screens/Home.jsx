@@ -1,14 +1,21 @@
 import { useState } from 'react';
 import SoundSettings from '../components/SoundSettings.jsx';
+import { HolidayButton } from '../components/HolidaySettings.jsx';
+import { Snowflake } from '../components/HolidayDecor.jsx';
+import { EDITION_NAME, useHoliday } from '../lib/holiday.js';
 
 export default function Home({ onPlay, onEdit }) {
   const [showSound, setShowSound] = useState(false);
+  const holiday = useHoliday();
   return (
     <main className="screen home">
       <h1 className="logo">
         <span>TOP</span>
         <span>ANSWERS</span>
       </h1>
+      {holiday.active && (
+        <div className="edition-badge"><Snowflake size={18} />{EDITION_NAME[holiday.focus]}<Snowflake size={18} /></div>
+      )}
       <p className="tagline">The survey game for two teams and one brave host.</p>
       <div className="home-actions">
         <button className="btn btn-primary btn-big" onClick={onPlay}>New game</button>
@@ -17,6 +24,7 @@ export default function Home({ onPlay, onEdit }) {
       <div className="home-actions secondary">
         <a className="btn btn-ghost" href="?remote">Use as phone remote</a>
         <button className="btn btn-ghost" onClick={() => setShowSound(true)}>Sound settings</button>
+        <HolidayButton label={holiday.active ? 'Holiday settings' : 'Holiday Edition'} />
       </div>
       {showSound && <SoundSettings onClose={() => setShowSound(false)} />}
 

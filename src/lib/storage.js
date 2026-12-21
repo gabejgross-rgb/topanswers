@@ -1,5 +1,6 @@
 import { STARTER_SET } from '../data/starterQuestions.js';
 import { MORE_SETS } from '../data/moreSets.js';
+import { HOLIDAY_MIX_PACKS, HOLIDAY_SETS } from '../data/holidaySets.js';
 
 const KEY = 'top-answers.sets.v1';
 
@@ -16,24 +17,44 @@ export function saveCustomSets(sets) {
   localStorage.setItem(KEY, JSON.stringify(sets));
 }
 
-export const BUILT_IN_SETS = [STARTER_SET, ...MORE_SETS];
+const REGULAR_SETS = [STARTER_SET, ...MORE_SETS];
+export const BUILT_IN_SETS = [...REGULAR_SETS, ...HOLIDAY_SETS];
 export const MIX_ALL_ID = 'mix-all';
+export const MIX_HOLIDAY_ID = 'mix-holiday';
 
-/** Every set (built-in first), plus an "Everything" set that mixes them all, without repeated prompts. */
-export function allSets(customSets) {
-  const sets = [...BUILT_IN_SETS, ...customSets];
+const promptKey = (q) => q.prompt.trim().toLowerCase().replace(/[^a-z0-9]+/g, ' ');
+
+/** Every question from these sets, without repeated prompts. */
+function mix(sets) {
   const seen = new Set();
-  const mixed = [];
+  const out = [];
   for (const s of sets) {
     for (const q of s.questions) {
-      const key = q.prompt.trim().toLowerCase().replace(/[^a-z0-9]+/g, ' ');
-      if (key && !seen.has(key)) {
-        seen.add(key);
-        mixed.push(q);
-      }
+      const key = promptKey(q);
+      if (key && !seen.has(key)) { seen.add(key); out.push(q); }
     }
   }
-  return [{ id: MIX_ALL_ID, name: 'Everything (all sets mixed)', builtIn: true, virtual: true, questions: mixed }, ...sets];
+  return out;
+}
+
+/**
+ * Every set, plus an "Everything" set that mixes them all. While the Holiday Edition is on, a
+ * "Holiday mix" (packs chosen by the Celebrating setting) comes first and the holiday packs join
+ * "Everything"; the rest of the year they stay at the end of the list and out of "Everything".
+ */
+export function allSets(customSets, holiday = { active: false }) {
+  const regular = [...REGULAR_SETS, ...customSets];
+  if (!holiday.active) {
+    return [{ id: MIX_ALL_ID, name: 'Everything (all sets mixed)', builtIn: true, virtual: true, questions: mix(regular) }, ...regular, ...HOLIDAY_SETS];
+  }
+  const ids = HOLIDAY_MIX_PACKS[holiday.focus] || HOLIDAY_MIX_PACKS.all;
+  const packs = HOLIDAY_SETS.filter((s) => ids.includes(s.id));
+  return [
+    { id: MIX_HOLIDAY_ID, name: `Holiday mix (${packs.map((s) => s.name).join(', ')})`, builtIn: true, virtual: true, questions: mix(packs) },
+    { id: MIX_ALL_ID, name: 'Everything (all sets mixed)', builtIn: true, virtual: true, questions: mix([...HOLIDAY_SETS, ...regular]) },
+    ...HOLIDAY_SETS,
+    ...regular,
+  ];
 }
 
 export const uid = () => Math.random().toString(36).slice(2, 10);

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { cleanQuestion, shuffle } from '../lib/storage.js';
+import { cleanQuestion, MIX_HOLIDAY_ID, shuffle } from '../lib/storage.js';
 import { clearPlayed, loadPlayed, questionKey } from '../lib/history.js';
 
 const LIGHTNING_COUNT = 5;
@@ -12,10 +12,12 @@ function defaultMultipliers(n) {
 }
 
 export default function Setup({ sets, initialConfig, dispatch, onBack }) {
-  const [config, setConfig] = useState(() => ({
-    ...initialConfig,
-    setId: sets.some((s) => s.id === initialConfig.setId) ? initialConfig.setId : sets[0].id,
-  }));
+  const [config, setConfig] = useState(() => {
+    // During the Holiday Edition the Holiday mix is the default, until the host picks a set themselves.
+    const holidayDefault = !initialConfig.setChosen && sets.some((s) => s.id === MIX_HOLIDAY_ID);
+    const setId = holidayDefault ? MIX_HOLIDAY_ID : initialConfig.setId;
+    return { ...initialConfig, setId: sets.some((s) => s.id === setId) ? setId : sets[0].id };
+  });
   const set = sets.find((s) => s.id === config.setId) || sets[0];
   const update = (patch) => setConfig((c) => ({ ...c, ...patch }));
 
@@ -81,7 +83,7 @@ export default function Setup({ sets, initialConfig, dispatch, onBack }) {
           <h2>Questions</h2>
           <label className="field">
             <span>Question set</span>
-            <select value={config.setId} onChange={(e) => update({ setId: e.target.value })}>
+            <select value={config.setId} onChange={(e) => update({ setId: e.target.value, setChosen: true })}>
               {sets.map((s) => (
                 <option key={s.id} value={s.id}>{s.name} ({s.questions.length})</option>
               ))}

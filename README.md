@@ -121,3 +121,14 @@ JSON format:
   ]
 }
 ```
+
+## Holiday Edition
+
+From December 1 to 31 the game switches to the Holiday Edition by itself (by the device's clock). Open **Holiday settings** on the home screen, or **Holiday** in the host bar during a game, to change it:
+
+- **Holiday Edition:** Automatic (December 1–31), Always on, or Off.
+- **Celebrating:** All of them, Christmas, or Winter & New Year's. This picks the decorations, the music and which packs go into the **Holiday mix**.
+- **Decorations:** Full (falling snow, twinkling lights, pictures, fireworks), Light (lights and pictures, nothing moves) or Off (holiday colors only). Devices set to "reduce motion" never animate.
+- **Holiday sounds:** sleigh bells, chimes and short public-domain carols ("Jingle Bells", "Deck the Halls", "O Christmas Tree", "Auld Lang Syne"), all played by the game itself.
+
+Three original question packs come with it: Christmas, Winter Fun and New Year's (15 questions each). While the edition is on, setup starts on the Holiday mix; the rest of the year these packs stay at the bottom of the list and out of "Everything". Settings are saved per device.

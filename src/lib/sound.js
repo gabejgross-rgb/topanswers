@@ -14,6 +14,8 @@
 //
 // Settings (volume, crowd on/off, mute) are remembered in localStorage.
 
+import { getHoliday } from './holiday.js';
+
 const SETTINGS_KEY = 'top-answers.sound.v1';
 const DEFAULTS = { volume: 0.8, crowd: true, muted: false };
 
@@ -342,6 +344,164 @@ const SOUNDS = {
   },
 };
 
+/* ---------------- Holiday Edition sounds ---------------- */
+
+/** Celesta / glockenspiel: a soft, pure bell. */
+function celesta(t, freq, gain = 0.14, decay = 0.9) {
+  osc(t, { freq, gain, attack: 0.002, release: decay });
+  osc(t, { freq: freq * 2, gain: gain * 0.35, attack: 0.002, release: decay * 0.5 });
+  osc(t, { freq: freq * 4.2, gain: gain * 0.08, attack: 0.001, release: 0.12 });
+  osc(t, { type: 'triangle', freq: freq * 0.5, gain: gain * 0.18, attack: 0.004, release: decay * 0.6 });
+}
+
+/** One shake of sleigh bells: a burst of tiny, bright jingles. */
+function jingle(t, gain = 1) {
+  noise(t, { filter: 'highpass', freq: 6500, gain: 0.05 * gain, attack: 0.002, release: 0.07 });
+  for (let i = 0; i < 7; i++) {
+    const at = t + rand(0, 0.035);
+    const f = rand(4200, 7800);
+    osc(at, { freq: f, gain: rand(0.012, 0.03) * gain, attack: 0.001, release: rand(0.06, 0.16) });
+    osc(at, { freq: f * 1.51, gain: 0.008 * gain, attack: 0.001, release: 0.05 });
+  }
+}
+
+/** Sleigh bells shaken in rhythm. */
+function sleigh(t, count = 4, gap = 0.12, gain = 1) {
+  for (let i = 0; i < count; i++) jingle(t + i * gap, gain * (i % 2 ? 0.7 : 1));
+}
+
+/** An icicle snapping: a sharp crack and a few falling tinkles. */
+function icicle(t, gain = 1) {
+  noise(t, { filter: 'highpass', freq: 2500, gain: 0.16 * gain, attack: 0.001, release: 0.05 });
+  noise(t, { filter: 'bandpass', freq: 1200, Q: 3, gain: 0.08 * gain, attack: 0.001, release: 0.09 });
+  [0.07, 0.13, 0.2, 0.3].forEach((dt, i) => osc(t + dt, { freq: rand(2600, 4200) / (1 + i * 0.15), gain: 0.03 * gain, attack: 0.001, release: 0.12 }));
+}
+
+/** A firework: whistle up, boom, then crackle. */
+function firework(t, gain = 1) {
+  osc(t, { freq: rand(700, 900), slideTo: rand(2200, 2800), gain: 0.025 * gain, attack: 0.05, hold: 0.35, release: 0.1 });
+  const b = t + 0.55;
+  noise(b, { filter: 'lowpass', freq: 700, gain: 0.3 * gain, attack: 0.002, release: 0.6 });
+  osc(b, { type: 'sine', freq: 70, slideTo: 38, gain: 0.25 * gain, attack: 0.002, release: 0.5 });
+  for (let i = 0; i < 24; i++) {
+    noise(b + 0.15 + Math.random() ** 1.4 * 0.9, { filter: 'highpass', freq: 3000, gain: rand(0.03, 0.08) * gain, attack: 0.001, release: 0.02 });
+  }
+}
+
+// Public-domain melodies, played by the game itself. notes: [midi note, beats]; chords: [start beat, notes, beats]
+const C = [48, 60, 64, 67];
+const G7 = [43, 55, 59, 65];
+const G = [43, 55, 59, 62];
+const F = [41, 53, 57, 65];
+const TUNES = {
+  // "Jingle Bells" (chorus: "jingle bells, jingle bells, jingle all the way")
+  jingle: { beat: 0.17, bellEvery: 1,
+    notes: [[76, 1], [76, 1], [76, 2], [76, 1], [76, 1], [76, 2], [76, 1], [79, 1], [72, 1.5], [74, 0.5], [76, 3]],
+    chords: [[0, C, 8], [8, C, 7]] },
+  // "Deck the Halls" (first line)
+  deck: { beat: 0.17, bellEvery: 2,
+    notes: [[79, 1.5], [77, 0.5], [76, 1], [74, 1], [72, 1], [74, 1], [76, 1], [72, 2]],
+    chords: [[0, C, 5], [5, G7, 1], [6, C, 3]] },
+  // "Deck the Halls" (first line and "fa la la la la, la la la la")
+  deckFull: { beat: 0.15, bellEvery: 2,
+    notes: [[79, 1.5], [77, 0.5], [76, 1], [74, 1], [72, 1], [74, 1], [76, 1], [72, 1],
+      [74, 0.5], [76, 0.5], [77, 0.5], [74, 0.5], [76, 1.5], [74, 0.5], [72, 1], [71, 1], [72, 3]],
+    chords: [[0, C, 5], [5, G7, 1], [6, C, 2], [8, G7, 2], [10, C, 2], [12, G7, 2], [14, C, 3]] },
+  // "O Christmas Tree" (first phrase)
+  tree: { beat: 0.26, bellEvery: 1,
+    notes: [[67, 1], [72, 0.75], [72, 0.25], [72, 1.5], [74, 0.5], [76, 0.75], [76, 0.25], [76, 1.5], [76, 0.5],
+      [74, 0.5], [76, 0.5], [77, 1], [71, 1], [74, 1], [72, 3]],
+    chords: [[1, C, 6], [7, G7, 3], [10, G, 1], [11, C, 3]] },
+  // "Auld Lang Syne" (first phrase)
+  auld: { beat: 0.27, bellEvery: 2,
+    notes: [[67, 1], [72, 1.5], [72, 0.5], [72, 1], [76, 1], [74, 1.5], [72, 0.5], [74, 1], [76, 1],
+      [72, 1.5], [72, 0.5], [76, 1], [79, 1], [81, 3]],
+    chords: [[1, C, 4], [5, G, 4], [9, C, 4], [13, F, 3]] },
+};
+
+/** Melody on celesta over a soft brass pad, with sleigh bells on the beat. Returns the end time. */
+function playTune(t, tune, { gain = 0.13 } = {}) {
+  let at = t;
+  tune.notes.forEach(([n, len]) => {
+    celesta(at, midi(n), gain, Math.min(1.6, 0.35 + len * tune.beat * 1.4));
+    at += len * tune.beat;
+  });
+  tune.chords.forEach(([b, notes, len]) => brass(t + b * tune.beat, notes, { dur: len * tune.beat, gain: 0.035, bright: 1500 }));
+  const beats = Math.round((at - t) / tune.beat);
+  for (let i = 0; i < beats; i += tune.bellEvery) jingle(t + i * tune.beat, i % 2 ? 0.45 : 0.8);
+  return at;
+}
+
+// With "All of them", round wins alternate between a Christmas carol and a winter song.
+let altTune = false;
+const pickTune = (focus, christmas, winter) => {
+  if (focus === 'christmas') return christmas;
+  if (focus === 'winter') return winter;
+  altTune = !altTune;
+  return altTune ? christmas : winter;
+};
+
+const HOLIDAY_SOUNDS = {
+  reveal(t) {
+    noise(t, { filter: 'bandpass', freq: 600, sweepTo: 5000, Q: 1.2, gain: 0.05, attack: 0.03, release: 0.14 });
+    const d = t + 0.1;
+    sleigh(d - 0.02, 2, 0.07, 0.9);
+    bell(d, midi(88), 0.22);
+    celesta(d, midi(88), 0.2, 1.2);
+    celesta(d + 0.09, midi(95), 0.16, 1.1);
+    [100, 103, 107, 112].forEach((n, i) => osc(d + 0.14 + i * 0.04, { freq: midi(n), gain: 0.03, attack: 0.002, release: 0.3 }));
+  },
+  strike(t) {
+    buzzer(t, 0.65);
+    icicle(t + 0.02, 1);
+    groan(t + 0.15, { vowel: 'oh', dur: 0.9, gain: 0.045 });
+  },
+  buzz(t) {
+    SOUNDS.buzz(t);
+    sleigh(t, 3, 0.06, 1.3);
+  },
+  question(t) {
+    sleigh(t, 3, 0.08, 1);
+    [72, 76, 79, 84].forEach((n, i) => celesta(t + i * 0.07, midi(n), 0.12, 0.9));
+    hit(t + 0.24, 0.12);
+    brass(t + 0.24, [48, 60, 64, 67, 72], { dur: 0.6, gain: 0.06, bright: 2200 });
+  },
+  win(t, focus) {
+    const end = playTune(t, pickTune(focus, TUNES.deck, TUNES.jingle));
+    applause(end - 0.6, 2.4, 0.9);
+  },
+  steal(t, focus) {
+    hit(t, 0.16);
+    const end = playTune(t, pickTune(focus, TUNES.deckFull, TUNES.jingle), { gain: 0.15 });
+    applause(t + 0.8, end - t + 1.5, 1.2);
+    cheer(end - 0.4, 2, 1);
+  },
+  stealFail(t) {
+    buzzer(t, 0.6);
+    icicle(t + 0.05, 1.2);
+    [79, 76, 72, 67].forEach((n, i) => celesta(t + 0.35 + i * 0.16, midi(n), 0.1, 0.6));
+    groan(t + 0.1, { vowel: 'aw', dur: 1.3, gain: 0.06 });
+  },
+  zero(t) {
+    buzzer(t, 0.32, 0.18);
+    icicle(t, 0.6);
+  },
+  fanfare(t, focus) {
+    if (focus === 'christmas') {
+      const end = playTune(t, TUNES.tree, { gain: 0.15 });
+      sleigh(end - 0.2, 6, 0.1, 1);
+      applause(t + 1.5, end - t + 1.5, 1.2);
+      cheer(end - 0.3, 2.4, 1);
+    } else {
+      // New Year's finale: "Auld Lang Syne", then fireworks.
+      const end = playTune(t, TUNES.auld, { gain: 0.15 });
+      [0, 0.45, 0.8, 1.4, 1.9].forEach((dt) => firework(end - 0.6 + dt, rand(0.7, 1)));
+      applause(t + 2, end - t + 2, 1.2);
+      cheer(end, 2.6, 1.1);
+    }
+  },
+};
+
 export const SOUND_NAMES = Object.keys(SOUNDS);
 
 /**
@@ -365,7 +525,9 @@ export function play(name) {
   if (settings.muted || !SOUNDS[name]) return;
   try {
     const ac = audio();
-    SOUNDS[name](ac.currentTime + 0.01);
+    const h = getHoliday(); // Holiday Edition swaps in its own versions where it has them
+    const fn = (h.active && h.sounds && HOLIDAY_SOUNDS[name]) || SOUNDS[name];
+    fn(ac.currentTime + 0.01, h.focus);
   } catch (err) {
     console.warn(`Sound "${name}" could not play:`, err); // audio unavailable or blocked
   }

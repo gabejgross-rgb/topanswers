@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import Board from '../components/Board.jsx';
 import Scoreboard from '../components/Scoreboard.jsx';
 import SoundSettings, { useSoundSettings } from '../components/SoundSettings.jsx';
+import { HolidayButton } from '../components/HolidaySettings.jsx';
 import { ControllerView } from './Controller.jsx';
 import { currentQuestion, statusText } from '../game/reducer.js';
 import { swapQuestion } from '../game/hostActions.js';
@@ -135,6 +136,7 @@ export default function Lightning({ game, dispatch, canUndo, onRemote, remotes }
           <button className="btn btn-ghost" disabled={!canUndo} onClick={() => dispatch({ type: 'UNDO' })} title="Ctrl+Z">Undo</button>
           <button className={`btn btn-ghost ${remotes ? 'on' : ''}`} onClick={onRemote}>{remotes ? `Phone remote (${remotes})` : 'Phone remote'}</button>
           <button className={`btn btn-ghost ${sound.muted ? '' : 'on'}`} onClick={() => setShowSound(true)}>{sound.muted ? 'Sound: off' : 'Sound'}</button>
+          <HolidayButton onlyWhenActive />
         </div>
       </div>
       {showSound && <SoundSettings onClose={() => setShowSound(false)} />}

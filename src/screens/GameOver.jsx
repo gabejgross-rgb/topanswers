@@ -1,10 +1,12 @@
 import { useEffect, useRef } from 'react';
 import { play } from '../lib/sound.js';
+import { GREETING, useHoliday } from '../lib/holiday.js';
 
 export default function GameOver({ game, onPlayAgain, onHome }) {
   const { config, scores, lightningResult } = game;
   const winner = scores[0] === scores[1] ? null : scores[0] > scores[1] ? 0 : 1;
 
+  const holiday = useHoliday();
   const played = useRef(false);
   useEffect(() => {
     if (played.current) return; // React dev mode runs effects twice
@@ -14,6 +16,7 @@ export default function GameOver({ game, onPlayAgain, onHome }) {
 
   return (
     <main className="screen over center-screen">
+      {holiday.active && <p className="holiday-greeting">{GREETING[holiday.focus]}</p>}
       <h1 className="logo small"><span>FINAL</span><span>SCORES</span></h1>
       <div className="final-scores">
         {config.teams.map((t, i) => (
